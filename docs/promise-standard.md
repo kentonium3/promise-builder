@@ -1,11 +1,11 @@
 ---
 doc_type: rfc
 status: draft
-version: 0.9.0
+version: 0.10.0
 created: 2026-12-29
 ---
 
-# The Promise standard (draft 0.9)
+# The Promise standard (draft 0.10)
 
 **Status:** draft, not approved. Items marked **[proposed]** are the draft's own suggestion and have not
 been ruled on.
@@ -45,7 +45,16 @@ it: "An admin finds every project in the new version."
 
 ## 3. The parts
 
-### 3.1 Types
+### 3.1 IDs and names
+
+Every Promise has a permanent ID, such as `P-14`, and usually a name, such as "Install". Everything
+that refers to a Promise uses the ID. The name is only there to help people, so it can stay short and
+can change without breaking anything. Tools should show both.
+
+IDs are given out in order, by the one place where the set is written. The number says nothing about
+order or importance.
+
+### 3.2 Types
 
 - **Promise:** the ordinary type. It sits in the tree.
 - **Standing Promise:** applies to everything in the set, or to everything in named areas. It does
@@ -56,14 +65,14 @@ it: "An admin finds every project in the new version."
   policy for that release. It does not sit in the tree. That it stays is ruled; making it a type of
   its own is **[proposed]**.
 
-### 3.2 Areas
+### 3.3 Areas
 
 An **area** is a label. It has a name and no sentence. There are two lists, kept apart:
 
 - **Roles:** the people a Promise is for, such as operator or admin.
 - **Topics:** what it is about, such as security or installation.
 
-### 3.3 The tree
+### 3.4 The tree
 
 Only ordinary Promises sit in the tree. One may sit under one or more parents. An ordinary Promise
 with no parent is top tier. The standard sets no number of tiers. Three is usual.
@@ -71,7 +80,7 @@ Every other Promise is one tier below its lowest parent **[proposed]**.
 
 Children that hold do not prove that their parent holds. A parent is judged on its own proof.
 
-### 3.4 Proof
+### 3.5 Proof
 
 - A **top-tier** Promise uses "broken if you see" statements: "You copy text from one agent's window
   into another's." One sighting shows the Promise is broken. No sightings does not show that it
@@ -81,7 +90,7 @@ Children that hold do not prove that their parent holds. A parent is judged on i
 
 Proof is attached to a Promise. It is not the Promise. Results are kept elsewhere and point to it.
 
-### 3.5 Sets and releases
+### 3.6 Sets and releases
 
 A set belongs to one product, project or program, and to one version of it. A project need not be a
 product, and its version may be a milestone or a date.
@@ -106,53 +115,57 @@ false is broken. It is not edited or removed.
 
 ### Promise
 
-- **P-1.** A Promise MUST have an ID that is unique within its product, project or program. An ID
-  MUST NOT be reused for a different Promise.
-- **P-2.** A Promise MUST have a revision number. A revision listed in a committed set MUST NOT
+- **R-1.** A Promise MUST have an ID that is unique within its product, project or program. The ID
+  MUST be short and MUST NOT describe the Promise. It MUST NOT change, and MUST NOT be reused for a
+  different Promise. References MUST use the ID, never the name.
+- **R-2.** A Promise SHOULD have a name: a short label for people. Names need not be unique. A name MAY
+  change without a new revision, except in a committed set, which keeps the names it was committed with.
+- **R-3.** A Promise MUST have a revision number. A revision listed in a committed set MUST NOT
   change, and MUST stay readable. Any later edit MUST use a new revision number. Drafting edits
   before that need no history.
-- **P-3.** Where a set lists a different revision of a Promise than the set it follows, it MUST say
+- **R-4.** Where a set lists a different revision of a Promise than the set it follows, it MUST say
   whether the Promise is reworded or changed between those two sets.
-- **P-4.** A Promise MUST have one statement, a type, and at least one role.
-- **P-5.** A Promise MAY have topics and proof. A top-tier Promise SHOULD have at least one "broken
+- **R-5.** A Promise MUST have one statement, a type, and at least one role.
+- **R-6.** A Promise MAY have topics and proof. A top-tier Promise SHOULD have at least one "broken
   if you see" statement.
-- **P-6.** An ordinary Promise MAY name one or more parents, by ID. A parent MUST be an ordinary
+- **R-7.** An ordinary Promise MAY name one or more parents, by ID. A parent MUST be an ordinary
   Promise in the same set. Parents MUST NOT form a loop.
-- **P-7.** A Promise MUST NOT carry a status, result or completion figure. Those are worked out from
+- **R-8.** A Promise MUST NOT carry a status, result or completion figure. Those are worked out from
   evidence.
 
 ### Areas
 
-- **P-8.** An area MUST have a name that no other area in the set uses, and MUST NOT have a statement. Each area MUST be either a role or
+- **R-9.** An area MUST have a name that no other area in the set uses, and MUST NOT have a statement. Each area MUST be either a role or
   a topic. A role MUST stand for people, never a system or an agent. Every area a Promise names MUST be
   defined in its set.
 
 ### Standing Promises
 
-- **P-9.** The ID of a Standing Promise MUST start with `S-`. No other ID may start that way.
-- **P-10.** Standing and Not-supported Promises MUST NOT have parents or children.
-- **P-11.** A Standing Promise MUST say what it applies to: the whole set, or one or more areas. With
+- **R-10.** The ID of a Standing Promise MUST be `S-` and a number. Every other ID MUST be `P-` and a
+  number.
+- **R-11.** Standing and Not-supported Promises MUST NOT have parents or children.
+- **R-12.** A Standing Promise MUST say what it applies to: the whole set, or one or more areas. With
   several areas it applies to the Promises that carry all of them. What it applies to is separate
   from the roles it is for.
-- **P-12.** Where a spec-kitty charter is present, a Standing Promise MUST be available in the
+- **R-13.** Where a spec-kitty charter is present, a Standing Promise MUST be available in the
   charter's directive format. Appendix A gives the field mapping.
 
 ### Sets
 
-- **P-13.** A set MUST name what it is for, its version, and whether it is planned or committed. It
+- **R-14.** A set MUST name what it is for, its version, and whether it is planned or committed. It
   MUST list exactly one revision of every Promise in it, including Standing Promises and what is not
   supported. There MUST be only one set for each version of the same thing.
-- **P-14.** A committed set MUST NOT change, and MUST stay readable. Delivering, testing or breaking
+- **R-15.** A committed set MUST NOT change, and MUST stay readable. Delivering, testing or breaking
   a Promise MUST NOT remove it.
-- **P-15.** A set that follows another MUST name it, by what it is for and its version. Every Promise in either set MUST be reportable
+- **R-16.** A set that follows another MUST name it, by what it is for and its version. Every Promise in either set MUST be reportable
   as carried, reworded, changed, added or dropped. A dropped or changed Promise SHOULD have a reason.
 
 ### Tools
 
-- **P-16.** A set MUST have one place where it is written. Copies MUST NOT be edited as if they were
+- **R-17.** A set MUST have one place where it is written. Copies MUST NOT be edited as if they were
   the source.
-- **P-17.** A tool that cannot read part of a set MUST say so. It MUST NOT skip that part silently.
-- **P-18.** A result MUST name the set (what it is for and its version), the Promise and its revision.
+- **R-18.** A tool that cannot read part of a set MUST say so. It MUST NOT skip that part silently.
+- **R-19.** A result MUST name the set (what it is for and its version), the Promise and its revision.
 
 ## 5. Example
 
@@ -166,21 +179,21 @@ Not normative. The field names are not settled.
   "follows": { "for": "example-bus", "version": "1.5" },
   "areas": { "roles": ["Operator", "Admin"], "topics": ["Joining", "Install & upgrade", "Screen & UX"] },
   "promises": [
-    { "id": "RUN", "rev": 1, "type": "promise", "roles": ["Admin"], "topics": ["Install & upgrade"],
+    { "id": "P-1", "name": "Run the bus", "rev": 1, "type": "promise", "roles": ["Admin"], "topics": ["Install & upgrade"],
       "statement": "An admin can run the bus on their own machines and keep it current.",
       "broken_if": ["You rebuild projects by hand after an upgrade."] },
-    { "id": "INSTALL", "rev": 2, "change": "reworded", "type": "promise", "parents": ["RUN"],
+    { "id": "P-2", "name": "Install", "rev": 2, "change": "reworded", "type": "promise", "parents": ["P-1"],
       "roles": ["Admin"], "topics": ["Install & upgrade", "Joining"],
       "statement": "An admin can set up a machine for its agents with one installer.",
       "proof": ["Given a new machine, when the installer finishes, then an agent on it can join a project."] },
-    { "id": "S-NO_TYPED_IDS", "rev": 1, "type": "standing", "roles": ["Operator"],
+    { "id": "S-1", "name": "No typed IDs", "rev": 1, "type": "standing", "roles": ["Operator"],
       "applies_to": ["Screen & UX"],
       "statement": "An operator is never asked to type an ID.",
       "proof": ["Every screen offers a choice where an ID would be needed."] },
-    { "id": "NO_ROLLBACK", "rev": 1, "type": "not-supported", "roles": ["Admin"], "topics": ["Install & upgrade"],
+    { "id": "P-3", "name": "No rollback", "rev": 1, "type": "not-supported", "roles": ["Admin"], "topics": ["Install & upgrade"],
       "statement": "An admin cannot reverse an upgrade; recovery is by fixing forward." }
   ],
-  "dropped": [ { "id": "TYPEID", "rev": 1, "reason": "The join form replaces it." } ]
+  "dropped": [ { "id": "P-4", "name": "Paste to join", "rev": 1, "reason": "The join form replaces it." } ]
 }
 ```
 
@@ -200,7 +213,7 @@ here. The first prototype uses balanced.
 ## 7. Open
 
 1. Should a "broken if you see" sighting be recorded against the top-tier Promise? **[proposed]**
-   Yes, as a result under P-18, never inside the Promise.
+   Yes, as a result under R-19, never inside the Promise.
 2. May a point release drop or weaken a Promise? **[proposed]** Yes, if the comparison shows it with
    a reason.
 3. Should Not-supported be its own type? **[proposed]** Yes.
@@ -215,8 +228,8 @@ check again before building.
 | Directive field | From the Standing Promise |
 | --- | --- |
 | `schema_version` | `1.0` |
-| `id` | ID, with its `S-` prefix. Only capitals, digits, `_` and `-` are accepted |
-| `title` | A short title, written for the directive; the format requires one |
+| `id` | ID, such as `S-1` |
+| `title` | Name. The format requires one, so a Standing Promise used this way needs a name |
 | `intent` | Statement |
 | `enforcement` | `required` |
 | `scope` | What it applies to, as text |
