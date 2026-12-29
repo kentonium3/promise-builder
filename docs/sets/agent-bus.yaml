@@ -98,7 +98,7 @@ promises:
     parents: [P-7, P-3]
     roles: [Operator]
     topics: [Joining, Security, Screen & UX]
-    statement: An operator is always asked before a session joins, even when there is only one choice.
+    statement: An operator is always asked before a session joins, unless a project's lead adds it within the project's limit.
     proof:
       - Given one open project, when an agent runs /agent-bus, then the form still asks and nothing joins until you answer.
   - id: P-10
@@ -170,7 +170,7 @@ promises:
     proof:
       - Given an idle Claude session that has joined, when a message is sent to it, then it starts reading without input from you.
 
-  # These two rest on a definition of the lead roles that is still to be written.
+  # What the two kinds of lead do is defined in docs/lead-roles.md.
   - id: P-17
     name: PROJECT_LEAD
     rev: 1
@@ -208,6 +208,17 @@ promises:
     proof:
       - Given an app you have connected, when it sends an alert, then the agents you chose to hear it are told without you.
       - Given an app you have not connected, when it sends an alert, then the bus refuses it.
+  - id: P-56
+    name: ADD_AGENTS
+    rev: 1
+    type: promise
+    parents: [P-17]
+    roles: [Operator]
+    topics: [Joining, Messaging & work]
+    statement: An operator can leave a project lead to add agents when the work needs them, up to the project's limit.
+    proof:
+      - Given a project below its limit, when its lead adds an agent, then the agent joins without you being asked.
+      - Given a project at its limit, when its lead tries to add an agent, then it is refused.
 
   # Agents that leave and come back
   - id: P-21
