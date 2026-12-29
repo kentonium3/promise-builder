@@ -3,11 +3,11 @@
 Planned. Approved on 2026-12-29 as the current draft. It does not say what works today.
 Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 
-52 Promises in three tiers, 8 Standing Promises, 3 not supported.
+53 Promises in three tiers, 8 Standing Promises, 3 not supported.
 
 Version 1.0 is a working assumption, not decided.
 
-P-17 PROJECT_LEAD and P-18 PROGRAM_LEAD rest on a definition of the lead roles that is still to be written.
+P-17 PROJECT_LEAD and P-18 PROGRAM_LEAD are defined in [lead-roles.md](../lead-roles.md).
 
 ## The tree
 
@@ -27,7 +27,7 @@ A Promise with two parents appears under each; its details are shown once.
     - **P-8 OFFER**: An operator is offered the lead role when a project has no lead, and the worker role when it has one.
       - Proof: Given a project with no lead, when the join form opens, then lead is offered.
       - Proof: Given a project with a lead, when the join form opens, then worker is offered.
-    - **P-9 ASKS**: An operator is always asked before a session joins, even when there is only one choice. *(also under P-3 CONTROL)*
+    - **P-9 ASKS**: An operator is always asked before a session joins, unless a project's lead adds it within the project's limit. *(also under P-3 CONTROL)*
       - Proof: Given one open project, when an agent runs /agent-bus, then the form still asks and nothing joins until you answer.
     - **P-10 FULL**: An operator or admin can see that a project is full before trying to join it. *(also under P-38 LIMITS)*
       - Proof: Given a project at its seat maximum, when the join form opens, then that project is shown as full and cannot be chosen.
@@ -42,6 +42,9 @@ A Promise with two parents appears under each; its details are shown once.
   - **P-17 PROJECT_LEAD**: An operator can leave a project lead to share out the project's work and report the result.
     - **P-19 NEW_LEAD**: An operator can replace a project's lead without losing track of its open work.
       - Proof: Given a lead with work it has handed out, when another agent takes over as lead, then the new lead can see and direct all of that work.
+    - **P-56 ADD_AGENTS**: An operator can leave a project lead to add agents when the work needs them, up to the project's limit.
+      - Proof: Given a project below its limit, when its lead adds an agent, then the agent joins without you being asked.
+      - Proof: Given a project at its limit, when its lead tries to add an agent, then it is refused.
   - **P-18 PROGRAM_LEAD**: An operator can leave a program lead to coordinate the leads of several projects.
   - **P-20 SIGNAL**: An admin can connect another app to the bus so that it can alert the agents.
     - Proof: Given an app you have connected, when it sends an alert, then the agents you chose to hear it are told without you.
@@ -92,7 +95,7 @@ A Promise with two parents appears under each; its details are shown once.
 - **P-3 CONTROL**: An operator stays in control of who takes part and what they may do.
   - Broken if: An agent appears in a project and you don't know who let it in.
   - Broken if: An agent does something you never allowed.
-  - **P-9 ASKS**: An operator is always asked before a session joins, even when there is only one choice. *(also under P-7 JOIN)*
+  - **P-9 ASKS**: An operator is always asked before a session joins, unless a project's lead adds it within the project's limit. *(also under P-7 JOIN)*
   - **P-24 RETIRE**: An operator can retire an agent on purpose without it being reported as a failure.
     - Proof: Given an agent with nothing outstanding, when you retire it, then the bus shows it as retired and raises no alert.
     - **P-48 LEFTOVER**: An operator can still find what a retired agent left unfinished.
@@ -143,10 +146,10 @@ A Promise with two parents appears under each; its details are shown once.
 
 | Area | Promises |
 | --- | --- |
-| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-16 WAKE, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-55 MOVING, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE |
+| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-16 WAKE, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-56 ADD_AGENTS, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-55 MOVING, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE |
 | Admin | P-4 RUN, P-10 FULL, P-20 SIGNAL, P-27 HEALTH, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-38 LIMITS, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, S-3 KEEP_ON_UPGRADE, S-4 KEEP_SETTINGS, S-8 EVERY_SYSTEM, P-45 NO_ROLLBACK |
-| Joining | P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-35 ROLE, P-36 UNAPPROVE, P-39 INSTALL |
-| Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-21 BACK, P-22 HOLD, P-28 STALL, P-29 WAIT, P-43 MIXED |
+| Joining | P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-56 ADD_AGENTS, P-35 ROLE, P-36 UNAPPROVE, P-39 INSTALL |
+| Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-56 ADD_AGENTS, P-21 BACK, P-22 HOLD, P-28 STALL, P-29 WAIT, P-43 MIXED |
 | Wake | P-15 ACTS, P-16 WAKE, P-34 PHONE, P-47 NO_CODEX_WAKE |
 | Security | P-3 CONTROL, P-9 ASKS, P-20 SIGNAL, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-44 CODEXOK, P-46 NO_LOCAL_WALL |
 | Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-38 LIMITS |
