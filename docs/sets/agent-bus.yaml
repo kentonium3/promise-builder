@@ -248,6 +248,16 @@ promises:
     statement: An operator can retire an agent on purpose without it being reported as a failure.
     proof:
       - Given an agent with nothing outstanding, when you retire it, then the bus shows it as retired and raises no alert.
+  - id: P-48
+    name: LEFTOVER
+    rev: 1
+    type: promise
+    parents: [P-24]
+    roles: [Operator]
+    topics: [Agent lifecycle, Oversight]
+    statement: An operator can still find what a retired agent left unfinished.
+    proof:
+      - Given an agent retired with open work, when you look it up afterwards, then you see each piece of work it left open.
   - id: P-25
     name: NEEDED
     rev: 1

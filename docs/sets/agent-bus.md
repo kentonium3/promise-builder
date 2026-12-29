@@ -3,7 +3,7 @@
 Planned. Nothing here is approved, and it does not say what works today.
 Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 
-44 Promises in three tiers, 8 Standing Promises, 3 not supported.
+45 Promises in three tiers, 8 Standing Promises, 3 not supported.
 
 Version 1.0 is a working assumption, not decided.
 
@@ -78,6 +78,8 @@ A Promise with two parents appears under each; its details are shown once.
   - **P-9 ASKS**: An operator is always asked before a session joins, even when there is only one choice. *(also under P-7 JOIN)*
   - **P-24 RETIRE**: An operator can retire an agent on purpose without it being reported as a failure.
     - Proof: Given an agent with nothing outstanding, when you retire it, then the bus shows it as retired and raises no alert.
+    - **P-48 LEFTOVER**: An operator can still find what a retired agent left unfinished.
+      - Proof: Given an agent retired with open work, when you look it up afterwards, then you see each piece of work it left open.
     - **P-25 NEEDED**: An operator can see whether an agent is still needed, and why. *(also under P-26 PRESENT)*
   - **P-35 ROLE**: An operator approves before any agent takes the most powerful role.
     - **P-36 UNAPPROVE**: An operator can take back an approval they gave for a role.
@@ -124,7 +126,7 @@ A Promise with two parents appears under each; its details are shown once.
 
 | Area | Promises |
 | --- | --- |
-| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-16 WAKE, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE |
+| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-16 WAKE, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE |
 | Admin | P-4 RUN, P-10 FULL, P-20 SIGNAL, P-27 HEALTH, P-38 LIMITS, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, S-3 KEEP_ON_UPGRADE, S-4 KEEP_SETTINGS, S-8 EVERY_SYSTEM, P-45 NO_ROLLBACK |
 | Joining | P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-35 ROLE, P-36 UNAPPROVE, P-39 INSTALL |
 | Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-21 BACK, P-22 HOLD, P-28 STALL, P-29 WAIT, P-43 MIXED |
@@ -133,5 +135,5 @@ A Promise with two parents appears under each; its details are shown once.
 | Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-38 LIMITS |
 | Install & upgrade | P-4 RUN, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, P-45 NO_ROLLBACK |
 | Providers | P-5 VENDOR, P-16 WAKE, P-39 INSTALL, P-43 MIXED, P-44 CODEXOK, P-47 NO_CODEX_WAKE |
-| Oversight | P-2 SEE, P-14 OPENWK, P-24 RETIRE, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE |
-| Agent lifecycle | P-19 NEW_LEAD, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-25 NEEDED |
+| Oversight | P-2 SEE, P-14 OPENWK, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE |
+| Agent lifecycle | P-19 NEW_LEAD, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED |
