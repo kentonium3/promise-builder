@@ -28,6 +28,7 @@ promises:
     statement: An operator can see from one place where the work stands and what needs their decision.
     broken_if:
       - You learn that work stalled by opening a terminal.
+      - You learn that an agent stalled by reading its lead's session.
       - You are asked to decide something you already ruled on.
   - id: P-3
     name: CONTROL
@@ -348,6 +349,78 @@ promises:
     roles: [Operator]
     topics: [Oversight, Wake]
     statement: An operator gets a decision that needs them on their phone.
+
+  # From the first interview trial, 2026-12-29
+  - id: P-49
+    name: ROSTER
+    rev: 1
+    type: promise
+    parents: [P-2]
+    roles: [Admin]
+    topics: [Oversight, Screen & UX]
+    statement: An admin can see every program and project, and which agents on which machines work in each.
+  - id: P-50
+    name: ATTENTION
+    rev: 1
+    type: promise
+    parents: [P-2]
+    roles: [Admin]
+    topics: [Oversight, Screen & UX, Agent lifecycle]
+    statement: An admin can tell which agents need attention and which can be left alone.
+  - id: P-51
+    name: WHY_QUIET
+    rev: 1
+    type: promise
+    parents: [P-50]
+    roles: [Admin]
+    topics: [Oversight, Screen & UX, Agent lifecycle]
+    statement: An admin can find out why an agent has gone quiet without asking its lead.
+    proof:
+      - Given an agent that has gone quiet, when you look at it, then you see when it was last heard from, how long it has been quiet and whether it said it would pause.
+  - id: P-52
+    name: HOLDING_UP
+    rev: 1
+    type: promise
+    parents: [P-50]
+    roles: [Admin]
+    topics: [Oversight, Screen & UX]
+    statement: An admin can see what a quiet agent is holding up.
+    proof:
+      - Given a quiet agent that is its project's only one, when you look at it, then you see that the project has stopped.
+      - Given a quiet agent whose work others are waiting for, when you look at it, then you see who is waiting.
+      - Given a quiet agent that nobody is waiting for, when you look at it, then you see that other work is carrying on.
+  - id: P-53
+    name: RESPONDING
+    rev: 1
+    type: promise
+    parents: [P-50]
+    roles: [Admin]
+    topics: [Oversight, Screen & UX, Agent lifecycle]
+    statement: An admin can check from the bus whether an agent is still responding.
+    proof:
+      - Given an agent that is responding, when you check it, then you are told that it answered.
+      - Given an agent that is not responding, when you check it, then you are told that it did not answer.
+  - id: P-54
+    name: WHERE_TO_GO
+    rev: 1
+    type: promise
+    parents: [P-50]
+    roles: [Admin]
+    topics: [Oversight, Screen & UX, Agent lifecycle]
+    statement: An admin knows which machine and session to go to when the bus can't explain an agent's silence.
+    proof:
+      - Given an agent that does not answer and no cause known to the bus, when you look at it, then you see its machine and its session.
+  - id: P-55
+    name: MOVING
+    rev: 1
+    type: promise
+    parents: [P-2]
+    roles: [Operator]
+    topics: [Oversight, Screen & UX]
+    statement: An operator can see whether work toward a Promise is still moving.
+    proof:
+      - Given a Promise with others below it, when you look at it, then you see when the last of them was shown to hold and how long the current one has been worked on.
+      - Given a Promise with none below it, when you look at it, then you see when the last piece of its work was finished and how long the current one has been going.
 
   # Control
   - id: P-35
