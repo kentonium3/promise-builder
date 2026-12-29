@@ -3,7 +3,7 @@
 Planned. Approved on 2026-12-29 as the current draft. It does not say what works today.
 Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 
-45 Promises in three tiers, 8 Standing Promises, 3 not supported.
+52 Promises in three tiers, 8 Standing Promises, 3 not supported.
 
 Version 1.0 is a working assumption, not decided.
 
@@ -58,6 +58,7 @@ A Promise with two parents appears under each; its details are shown once.
       - Proof: Given an idle agent that holds neither, when you look at it, then the screen says nothing depends on it.
 - **P-2 SEE**: An operator can see from one place where the work stands and what needs their decision.
   - Broken if: You learn that work stalled by opening a terminal.
+  - Broken if: You learn that an agent stalled by reading its lead's session.
   - Broken if: You are asked to decide something you already ruled on.
   - **P-14 OPENWK**: An operator never sees work as finished until the agent reports how it ended. *(also under P-13 ASSIGN)*
   - **P-26 PRESENT**: An operator can see which agents are present and what each is doing. *(also under P-1 DIRECT)*
@@ -72,6 +73,22 @@ A Promise with two parents appears under each; its details are shown once.
     - **P-33 RULING**: An operator can find any past ruling, with its reason and what came of it.
       - Proof: Given a ruling made last month, when you search for its subject, then you find the ruling, its reason and what was done because of it.
   - **P-34 PHONE**: An operator gets a decision that needs them on their phone.
+  - **P-49 ROSTER**: An admin can see every program and project, and which agents on which machines work in each.
+  - **P-50 ATTENTION**: An admin can tell which agents need attention and which can be left alone.
+    - **P-51 WHY_QUIET**: An admin can find out why an agent has gone quiet without asking its lead.
+      - Proof: Given an agent that has gone quiet, when you look at it, then you see when it was last heard from, how long it has been quiet and whether it said it would pause.
+    - **P-52 HOLDING_UP**: An admin can see what a quiet agent is holding up.
+      - Proof: Given a quiet agent that is its project's only one, when you look at it, then you see that the project has stopped.
+      - Proof: Given a quiet agent whose work others are waiting for, when you look at it, then you see who is waiting.
+      - Proof: Given a quiet agent that nobody is waiting for, when you look at it, then you see that other work is carrying on.
+    - **P-53 RESPONDING**: An admin can check from the bus whether an agent is still responding.
+      - Proof: Given an agent that is responding, when you check it, then you are told that it answered.
+      - Proof: Given an agent that is not responding, when you check it, then you are told that it did not answer.
+    - **P-54 WHERE_TO_GO**: An admin knows which machine and session to go to when the bus can't explain an agent's silence.
+      - Proof: Given an agent that does not answer and no cause known to the bus, when you look at it, then you see its machine and its session.
+  - **P-55 MOVING**: An operator can see whether work toward a Promise is still moving.
+    - Proof: Given a Promise with others below it, when you look at it, then you see when the last of them was shown to hold and how long the current one has been worked on.
+    - Proof: Given a Promise with none below it, when you look at it, then you see when the last piece of its work was finished and how long the current one has been going.
 - **P-3 CONTROL**: An operator stays in control of who takes part and what they may do.
   - Broken if: An agent appears in a project and you don't know who let it in.
   - Broken if: An agent does something you never allowed.
@@ -126,14 +143,14 @@ A Promise with two parents appears under each; its details are shown once.
 
 | Area | Promises |
 | --- | --- |
-| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-16 WAKE, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE |
-| Admin | P-4 RUN, P-10 FULL, P-20 SIGNAL, P-27 HEALTH, P-38 LIMITS, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, S-3 KEEP_ON_UPGRADE, S-4 KEEP_SETTINGS, S-8 EVERY_SYSTEM, P-45 NO_ROLLBACK |
+| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-16 WAKE, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-55 MOVING, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE |
+| Admin | P-4 RUN, P-10 FULL, P-20 SIGNAL, P-27 HEALTH, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-38 LIMITS, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, S-3 KEEP_ON_UPGRADE, S-4 KEEP_SETTINGS, S-8 EVERY_SYSTEM, P-45 NO_ROLLBACK |
 | Joining | P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-35 ROLE, P-36 UNAPPROVE, P-39 INSTALL |
 | Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-21 BACK, P-22 HOLD, P-28 STALL, P-29 WAIT, P-43 MIXED |
 | Wake | P-15 ACTS, P-16 WAKE, P-34 PHONE, P-47 NO_CODEX_WAKE |
 | Security | P-3 CONTROL, P-9 ASKS, P-20 SIGNAL, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-44 CODEXOK, P-46 NO_LOCAL_WALL |
-| Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-38 LIMITS |
+| Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-38 LIMITS |
 | Install & upgrade | P-4 RUN, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, P-45 NO_ROLLBACK |
 | Providers | P-5 VENDOR, P-16 WAKE, P-39 INSTALL, P-43 MIXED, P-44 CODEXOK, P-47 NO_CODEX_WAKE |
-| Oversight | P-2 SEE, P-14 OPENWK, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE |
-| Agent lifecycle | P-19 NEW_LEAD, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED |
+| Oversight | P-2 SEE, P-14 OPENWK, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING |
+| Agent lifecycle | P-19 NEW_LEAD, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-50 ATTENTION, P-51 WHY_QUIET, P-53 RESPONDING, P-54 WHERE_TO_GO |
