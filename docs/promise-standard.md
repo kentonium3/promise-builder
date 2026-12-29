@@ -7,7 +7,7 @@ created: 2026-12-29
 
 # The Promise standard (draft 0.10)
 
-**Status:** draft, not approved. Items marked **[proposed]** are the draft's own suggestion and have not
+**Status:** approved on 2026-12-29 as the current draft. Items marked **[proposed]** are the draft's own suggestion and have not
 been ruled on.
 
 ## 1. What this is for

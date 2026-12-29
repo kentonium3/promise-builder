@@ -1,6 +1,6 @@
 # Agent-bus Promise set (worked example)
 
-Planned. Nothing here is approved, and it does not say what works today.
+Planned. Approved on 2026-12-29 as the current draft. It does not say what works today.
 Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 
 45 Promises in three tiers, 8 Standing Promises, 3 not supported.
