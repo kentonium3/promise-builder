@@ -1,13 +1,14 @@
 ---
 doc_type: rfc
 status: draft
-version: 0.10.0
+version: 0.11.0
 created: 2026-12-29
 ---
 
-# The Promise standard (draft 0.10)
+# The Promise standard (draft 0.11)
 
-**Status:** approved on 2026-12-29 as the current draft. Items marked **[proposed]** are the draft's own suggestion and have not
+**Status:** approved on 2026-12-30 as the current draft. It adds section 2.1, R-20 and a limit on proof to
+draft 0.10. Items marked **[proposed]** are the draft's own suggestion and have not
 been ruled on.
 
 ## 1. What this is for
@@ -42,6 +43,39 @@ Some fragments in the middle column are shortened to show one test. A full Promi
 
 A one-off result, such as a finished migration, is work. The Promise is what stays true because of
 it: "An admin finds every project in the new version."
+
+### 2.1 Promise or specification?
+
+**A Promise says what a person can count on. A specification says what the product must do to make that
+true.** A Not-supported Promise (3.2) says what a person cannot count on.
+
+This sets the floor for a set. Stop adding Promises when the next sentence down would only say how the
+one above it is kept, or how to check it. The floor is about what a sentence says, not how many tiers
+down it sits.
+
+A sentence below the floor fails at least one of these tests:
+
+1. **Redesign.** If it were built a completely different way, would the person still want this to be true?
+   If not, it is specification or design.
+2. **Loss.** If only this failed and everything above it held, would the person have lost something they
+   were counting on? If not, it is a detail of its parent.
+3. **Restatement.** Does it say something its parent does not? If it only shows the parent working, it is
+   proof.
+
+The second and third tests compare a Promise with its parents, so they apply only where it has one.
+
+| Level | Says | Example |
+| --- | --- | --- |
+| Promise | What a person can count on | "An operator can have interrupted work continue from its last known good state." |
+| Proof | A case that shows it holding or failing | An agent vanishes. The next one is told the last recorded state. |
+| Specification | Exact behavior, limits and edge cases | What counts as a recorded state, and who may write one |
+| Design | How it is built | Which record holds it |
+
+A specification can change with every redesign while the Promise above it stays the same. Each item in a
+specification should name the Promise it serves, by ID.
+
+A specific detail still belongs in a Promise when it is the thing the person values. "An operator is never
+asked to type an ID" is specific, but the operator would notice at once if it broke.
 
 ## 3. The parts
 
@@ -88,6 +122,9 @@ Children that hold do not prove that their parent holds. A parent is judged on i
 - For **any other** Promise, proof is optional. Where given, it is a check that can pass or fail, for
   example Given / When / Then.
 
+Give enough cases to show the Promise holding or failing, not every combination. The full list of
+combinations is specification.
+
 Proof is attached to a Promise. It is not the Promise. Results are kept elsewhere and point to it.
 
 ### 3.6 Sets and releases
@@ -132,6 +169,8 @@ false is broken. It is not edited or removed.
   Promise in the same set. Parents MUST NOT form a loop.
 - **R-8.** A Promise MUST NOT carry a status, result or completion figure. Those are worked out from
   evidence.
+- **R-20.** A Promise SHOULD pass the tests in section 2.1. What fails them SHOULD NOT be a
+  Promise of its own. It belongs in proof, specification or design.
 
 ### Areas
 
