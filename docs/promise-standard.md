@@ -7,8 +7,8 @@ created: 2026-12-29
 
 # The Promise standard (draft 0.11)
 
-**Status:** draft for review. It adds section 2.1, R-20 and a limit on proof to draft 0.10, which was approved on
-2026-12-29. Items marked **[proposed]** are the draft's own suggestion and have not
+**Status:** approved on 2026-12-30 as the current draft. It adds section 2.1, R-20 and a limit on proof to
+draft 0.10. Items marked **[proposed]** are the draft's own suggestion and have not
 been ruled on.
 
 ## 1. What this is for
