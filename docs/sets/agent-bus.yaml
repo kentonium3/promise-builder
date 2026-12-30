@@ -1,4 +1,4 @@
-# Worked example for the Promise standard, draft 0.10. Planned. Approved on 2026-12-29 as the current draft.
+# Worked example for the Promise standard, draft 0.10. Planned. Last approved on 2026-12-30 as the current draft.
 # This file is the source. agent-bus.md is a readable copy made from it.
 # It says nothing about what works today: a Promise carries no status (R-8).
 for: agent-bus
@@ -170,6 +170,39 @@ promises:
     proof:
       - Given an idle Claude session that has joined, when a message is sent to it, then it starts reading without input from you.
 
+  - id: P-59
+    name: CARRY_ON
+    rev: 1
+    type: promise
+    parents: [P-13]
+    roles: [Operator]
+    topics: [Messaging & work, Agent lifecycle]
+    statement: An operator can have another agent carry on work that an agent left open.
+    proof:
+      - Given kept work, when an agent on another machine takes it over, then it gets the original request and what was reported as done.
+  - id: P-60
+    name: LAST_GOOD
+    rev: 1
+    type: promise
+    parents: [P-59]
+    roles: [Operator]
+    topics: [Messaging & work, Agent lifecycle]
+    statement: An operator can have interrupted work continue from its last known good state.
+    proof:
+      - Given work whose agent vanished, when another agent takes it over, then it is told the last recorded good state and that anything later is unknown.
+      - Given work with no recorded good state, when another agent takes it over, then it is told so before it starts.
+  - id: P-65
+    name: ABANDON
+    rev: 1
+    type: promise
+    parents: [P-13]
+    roles: [Operator]
+    topics: [Messaging & work, Oversight]
+    statement: An operator can have open work abandoned, with who decided and why on record.
+    proof:
+      - Given open work, when you or the project's lead abandon it, then it shows as abandoned, not as finished, with who decided, when and why.
+      - Given an attempt to abandon work without a reason, then it is refused.
+
   # What the two kinds of lead do is defined in docs/lead-roles.md.
   - id: P-17
     name: PROJECT_LEAD
@@ -215,10 +248,33 @@ promises:
     parents: [P-17]
     roles: [Operator]
     topics: [Joining, Messaging & work]
-    statement: An operator can leave a project lead to add agents when the work needs them, up to the project's limit.
+    statement: An operator can leave a project lead to add agents when the work needs them, up to the project's limit, where that is allowed.
     proof:
-      - Given a project below its limit, when its lead adds an agent, then the agent joins without you being asked.
+      - Given a project below its limit where leads may add and retire agents, when its lead adds an agent, then the agent joins without you being asked.
       - Given a project at its limit, when its lead tries to add an agent, then it is refused.
+  - id: P-61
+    name: LEAD_RETIRES
+    rev: 1
+    type: promise
+    parents: [P-17]
+    roles: [Operator]
+    topics: [Agent lifecycle, Messaging & work]
+    statement: An operator can leave a project lead to retire agents the project no longer needs, where that is allowed.
+    proof:
+      - Given a project where leads may add and retire agents, when its lead retires an agent it no longer needs, then the agent is retired without you being asked.
+      - Given an agent in another project, when the lead tries to retire it, then it is refused.
+  - id: P-58
+    name: LEAD_TOLD
+    rev: 1
+    type: promise
+    parents: [P-17]
+    roles: [Operator]
+    topics: [Oversight, Messaging & work]
+    statement: An operator can count on a project's lead being told when open work has lost its agent.
+    proof:
+      - Given an agent that is retired, or away longer than the hold period, when it leaves open work, then the lead is told and each piece is named.
+      - Given a project with no lead, when a new lead takes over, then it is told of that work.
+      - Given work nobody has decided about, when you or the lead look, then it is still listed as needing a decision.
 
   # Agents that leave and come back
   - id: P-21
@@ -270,6 +326,17 @@ promises:
     statement: An operator can still find what a retired agent left unfinished.
     proof:
       - Given an agent retired with open work, when you look it up afterwards, then you see each piece of work it left open.
+  - id: P-57
+    name: KEEP_WORK
+    rev: 1
+    type: promise
+    parents: [P-24]
+    roles: [Operator]
+    topics: [Agent lifecycle, Messaging & work]
+    statement: An operator keeps all of an agent's open work when the agent is retired.
+    proof:
+      - Given an agent with open work, when you retire it, then every piece is still open and you were not asked to choose what to keep.
+      - Given that kept work, when the agent has gone, then it can be given to another agent.
   - id: P-25
     name: NEEDED
     rev: 1
@@ -432,6 +499,26 @@ promises:
     proof:
       - Given a Promise with others below it, when you look at it, then you see when the last of them was shown to hold and how long the current one has been worked on.
       - Given a Promise with none below it, when you look at it, then you see when the last piece of its work was finished and how long the current one has been going.
+  - id: P-62
+    name: HIGH_WATER
+    rev: 1
+    type: promise
+    parents: [P-2]
+    roles: [Operator]
+    topics: [Oversight, Screen & UX]
+    statement: An operator can see the most agents a project has had at one time.
+    proof:
+      - Given a project that grew to five agents and is now at two, when you look at it, then you see that its highest number was five.
+  - id: P-63
+    name: AGENT_HISTORY
+    rev: 1
+    type: promise
+    parents: [P-62]
+    roles: [Operator]
+    topics: [Oversight, Screen & UX, Agent lifecycle]
+    statement: An operator can see when each agent was added to a project or retired from it, and by whom.
+    proof:
+      - Given a project whose lead has added and retired agents, when you open its history, then each addition and retirement is listed with its time and who did it.
 
   # Control
   - id: P-35
@@ -468,6 +555,20 @@ promises:
     roles: [Admin]
     topics: [Screen & UX]
     statement: An admin can set up projects and programs, with their names and seat limits, in one screen.
+  - id: P-64
+    name: ROSTER_CHOICE
+    rev: 1
+    type: promise
+    parents: [P-3]
+    roles: [Admin]
+    topics: [Security, Agent lifecycle, Screen & UX]
+    statement: An admin can choose whether leads may add and retire agents, for the whole system or for one project.
+    proof:
+      - Given nobody has changed the setting, when a lead adds an agent within the project's limit, then the agent joins.
+      - Given it is off for the system, when a lead in a project with no setting of its own tries to add or retire an agent, then it is refused.
+      - Given it is off for the system and on for one project, when that project's lead adds an agent within the limit, then the agent joins.
+      - Given it is on for the system and off for one project, when that project's lead tries to add or retire an agent, then it is refused.
+      - Given it is off, when you add or retire an agent yourself, then it works as before.
 
   # Running it
   - id: P-39
