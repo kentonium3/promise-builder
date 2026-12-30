@@ -1,5 +1,6 @@
-# Worked example for the Promise standard, draft 0.10. Planned. Last approved on 2026-12-30 as the current draft.
+# Worked example for the Promise standard, draft 0.11. Planned. Last approved on 2026-12-30 as the current draft.
 # This file is the source. agent-bus.md is a readable copy made from it.
+# P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30. Their IDs are not used again.
 # It says nothing about what works today: a Promise carries no status (R-8).
 for: agent-bus
 version: "1.0"         # working assumption, not decided
@@ -80,14 +81,6 @@ promises:
     roles: [Operator]
     topics: [Joining, Screen & UX]
     statement: An operator can add an agent to a project from inside its session.
-  - id: P-8
-    name: OFFER
-    rev: 1
-    type: promise
-    parents: [P-7]
-    roles: [Operator]
-    topics: [Joining, Screen & UX]
-    statement: An operator is offered the lead role when a project has no lead, and the worker role when it has one.
     proof:
       - Given a project with no lead, when the join form opens, then lead is offered.
       - Given a project with a lead, when the join form opens, then worker is offered.
@@ -159,14 +152,6 @@ promises:
     roles: [Operator]
     topics: [Wake, Messaging & work]
     statement: An operator can count on a message to a Claude agent being acted on, even when the agent is idle.
-  - id: P-16
-    name: WAKE
-    rev: 1
-    type: promise
-    parents: [P-15]
-    roles: [Operator]
-    topics: [Wake, Providers]
-    statement: An operator's idle Claude agent starts on a new message by itself.
     proof:
       - Given an idle Claude session that has joined, when a message is sent to it, then it starts reading without input from you.
 
@@ -284,15 +269,7 @@ promises:
     parents: [P-1]
     roles: [Operator]
     topics: [Agent lifecycle, Messaging & work]
-    statement: An operator gets an agent back with its work after sleep or a reboot.
-  - id: P-22
-    name: HOLD
-    rev: 1
-    type: promise
-    parents: [P-21]
-    roles: [Operator]
-    topics: [Agent lifecycle, Messaging & work]
-    statement: An operator finds a returning agent with the same name and work, within the hold period.
+    statement: An operator gets an agent back with its name and work after sleep or a reboot, within the hold period.
     proof:
       - Given an agent with open work that has been away for less than the hold period, when it returns, then it has the same name and the same open work.
   - id: P-23
@@ -566,9 +543,7 @@ promises:
     proof:
       - Given nobody has changed the setting, when a lead adds an agent within the project's limit, then the agent joins.
       - Given it is off for the system, when a lead in a project with no setting of its own tries to add or retire an agent, then it is refused.
-      - Given it is off for the system and on for one project, when that project's lead adds an agent within the limit, then the agent joins.
-      - Given it is on for the system and off for one project, when that project's lead tries to add or retire an agent, then it is refused.
-      - Given it is off, when you add or retire an agent yourself, then it works as before.
+      - Given a project with its own setting, when that differs from the system's, then the project's setting decides.
 
   # Running it
   - id: P-39

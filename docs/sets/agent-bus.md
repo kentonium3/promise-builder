@@ -3,9 +3,11 @@
 Planned. Last approved on 2026-12-30 as the current draft. It does not say what works today.
 Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 
-62 Promises in four tiers, 8 Standing Promises, 3 not supported.
+59 Promises in four tiers, 8 Standing Promises, 3 not supported.
 
 Version 1.0 is a working assumption, not decided.
+
+P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30. Their IDs are not used again.
 
 P-17 PROJECT_LEAD and P-18 PROGRAM_LEAD are defined in [lead-roles.md](../lead-roles.md).
 
@@ -24,9 +26,8 @@ A Promise with two parents appears under each; its details are shown once.
     - **P-12 CONTEXT**: An operator never has to explain a project's rules to an agent that has just joined it. *(also under P-7 JOIN)*
       - Proof: Given a project with instructions, when an agent joins, then it can state them before it takes any work.
   - **P-7 JOIN**: An operator can add an agent to a project from inside its session.
-    - **P-8 OFFER**: An operator is offered the lead role when a project has no lead, and the worker role when it has one.
-      - Proof: Given a project with no lead, when the join form opens, then lead is offered.
-      - Proof: Given a project with a lead, when the join form opens, then worker is offered.
+    - Proof: Given a project with no lead, when the join form opens, then lead is offered.
+    - Proof: Given a project with a lead, when the join form opens, then worker is offered.
     - **P-9 ASKS**: An operator is always asked before a session joins, unless a project's lead adds it within the project's limit. *(also under P-3 CONTROL)*
       - Proof: Given one open project, when an agent runs /agent-bus, then the form still asks and nothing joins until you answer.
     - **P-10 FULL**: An operator or admin can see that a project is full before trying to join it. *(also under P-38 LIMITS)*
@@ -45,8 +46,7 @@ A Promise with two parents appears under each; its details are shown once.
       - Proof: Given open work, when you or the project's lead abandon it, then it shows as abandoned, not as finished, with who decided, when and why.
       - Proof: Given an attempt to abandon work without a reason, then it is refused.
   - **P-15 ACTS**: An operator can count on a message to a Claude agent being acted on, even when the agent is idle.
-    - **P-16 WAKE**: An operator's idle Claude agent starts on a new message by itself.
-      - Proof: Given an idle Claude session that has joined, when a message is sent to it, then it starts reading without input from you.
+    - Proof: Given an idle Claude session that has joined, when a message is sent to it, then it starts reading without input from you.
   - **P-17 PROJECT_LEAD**: An operator can leave a project lead to share out the project's work and report the result.
     - **P-19 NEW_LEAD**: An operator can replace a project's lead without losing track of its open work.
       - Proof: Given a lead with work it has handed out, when another agent takes over as lead, then the new lead can see and direct all of that work.
@@ -64,9 +64,8 @@ A Promise with two parents appears under each; its details are shown once.
   - **P-20 SIGNAL**: An admin can connect another app to the bus so that it can alert the agents.
     - Proof: Given an app you have connected, when it sends an alert, then the agents you chose to hear it are told without you.
     - Proof: Given an app you have not connected, when it sends an alert, then the bus refuses it.
-  - **P-21 BACK**: An operator gets an agent back with its work after sleep or a reboot.
-    - **P-22 HOLD**: An operator finds a returning agent with the same name and work, within the hold period.
-      - Proof: Given an agent with open work that has been away for less than the hold period, when it returns, then it has the same name and the same open work.
+  - **P-21 BACK**: An operator gets an agent back with its name and work after sleep or a reboot, within the hold period.
+    - Proof: Given an agent with open work that has been away for less than the hold period, when it returns, then it has the same name and the same open work.
     - **P-23 AUTOSTART**: An operator can choose whether agents come back by themselves after a reboot.
       - Proof: Given you have not chosen, when the machine reboots, then its agents stay stopped until you start them.
       - Proof: Given you have turned it on, when the machine reboots, then its agents come back without you.
@@ -132,9 +131,7 @@ A Promise with two parents appears under each; its details are shown once.
   - **P-64 ROSTER_CHOICE**: An admin can choose whether leads may add and retire agents, for the whole system or for one project.
     - Proof: Given nobody has changed the setting, when a lead adds an agent within the project's limit, then the agent joins.
     - Proof: Given it is off for the system, when a lead in a project with no setting of its own tries to add or retire an agent, then it is refused.
-    - Proof: Given it is off for the system and on for one project, when that project's lead adds an agent within the limit, then the agent joins.
-    - Proof: Given it is on for the system and off for one project, when that project's lead tries to add or retire an agent, then it is refused.
-    - Proof: Given it is off, when you add or retire an agent yourself, then it works as before.
+    - Proof: Given a project with its own setting, when that differs from the system's, then the project's setting decides.
 - **P-4 RUN**: An admin can run the bus on their own machines and keep it current.
   - Broken if: You rebuild projects by hand after an upgrade.
   - Broken if: You cannot apply a new version to the bus you already have.
@@ -174,14 +171,14 @@ A Promise with two parents appears under each; its details are shown once.
 
 | Area | Promises |
 | --- | --- |
-| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-16 WAKE, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE |
+| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE |
 | Admin | P-4 RUN, P-10 FULL, P-20 SIGNAL, P-27 HEALTH, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-38 LIMITS, P-64 ROSTER_CHOICE, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, S-3 KEEP_ON_UPGRADE, S-4 KEEP_SETTINGS, S-8 EVERY_SYSTEM, P-45 NO_ROLLBACK |
-| Joining | P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-56 ADD_AGENTS, P-35 ROLE, P-36 UNAPPROVE, P-39 INSTALL |
-| Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-22 HOLD, P-57 KEEP_WORK, P-28 STALL, P-29 WAIT, P-43 MIXED |
-| Wake | P-15 ACTS, P-16 WAKE, P-34 PHONE, P-47 NO_CODEX_WAKE |
+| Joining | P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-56 ADD_AGENTS, P-35 ROLE, P-36 UNAPPROVE, P-39 INSTALL |
+| Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-57 KEEP_WORK, P-28 STALL, P-29 WAIT, P-43 MIXED |
+| Wake | P-15 ACTS, P-34 PHONE, P-47 NO_CODEX_WAKE |
 | Security | P-3 CONTROL, P-9 ASKS, P-20 SIGNAL, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-64 ROSTER_CHOICE, P-44 CODEXOK, P-46 NO_LOCAL_WALL |
-| Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-8 OFFER, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-38 LIMITS, P-64 ROSTER_CHOICE |
+| Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-38 LIMITS, P-64 ROSTER_CHOICE |
 | Install & upgrade | P-4 RUN, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, P-45 NO_ROLLBACK |
-| Providers | P-5 VENDOR, P-16 WAKE, P-39 INSTALL, P-43 MIXED, P-44 CODEXOK, P-47 NO_CODEX_WAKE |
+| Providers | P-5 VENDOR, P-39 INSTALL, P-43 MIXED, P-44 CODEXOK, P-47 NO_CODEX_WAKE |
 | Oversight | P-2 SEE, P-14 OPENWK, P-65 ABANDON, P-58 LEAD_TOLD, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY |
-| Agent lifecycle | P-59 CARRY_ON, P-60 LAST_GOOD, P-19 NEW_LEAD, P-61 LEAD_RETIRES, P-21 BACK, P-22 HOLD, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-50 ATTENTION, P-51 WHY_QUIET, P-53 RESPONDING, P-54 WHERE_TO_GO, P-63 AGENT_HISTORY, P-64 ROSTER_CHOICE |
+| Agent lifecycle | P-59 CARRY_ON, P-60 LAST_GOOD, P-19 NEW_LEAD, P-61 LEAD_RETIRES, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-50 ATTENTION, P-51 WHY_QUIET, P-53 RESPONDING, P-54 WHERE_TO_GO, P-63 AGENT_HISTORY, P-64 ROSTER_CHOICE |
