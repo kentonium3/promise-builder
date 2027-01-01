@@ -1,4 +1,4 @@
-# The agent-bus Promise set for version 1.0, written to the Promise standard, draft 0.14. Planned.
+# The agent-bus Promise set for version 1.0, written to the Promise standard, draft 0.15. Planned.
 # Approved on 2027-01-01. It can still change until it is committed.
 # This file is the source. agent-bus-1.0.md is a readable copy made from it.
 # It says nothing about what works today: a Promise carries no status (R-8).
@@ -59,7 +59,7 @@ promises:
     topics: [Joining, Screen & UX]
     statement: An operator can start a new project and its lead in one place without writing files or looking anything up.
     proof:
-      - Given a machine that is set up and no project, when you answer plain questions, then the lead is in the new project and can be sent work.
+      - Given a machine that is set up and no project, when you answer plain questions in one place, then the lead is in the new project and can be sent work.
       - Given the same start, when it finishes, then you have written no file and looked nothing up.
   - id: P-7
     name: JOIN
@@ -122,7 +122,7 @@ promises:
     topics: [Messaging & work, Oversight]
     statement: An operator never sees work as finished until the agent reports how it ended.
     proof:
-      - Given assigned work, when the agent only sends a message about it, then the work still shows as open.
+      - Given assigned work, when the agent only reports progress or asks a question, then the work still shows as open.
   - id: P-15
     name: ACTS
     rev: 1
@@ -161,10 +161,11 @@ promises:
     parents: [P-59]
     roles: [Operator]
     topics: [Messaging & work, Agent lifecycle]
-    statement: An operator can get back the unfinished work an agent left on its machine when it stopped unexpectedly, if the machine and its disk survive.
+    statement: An operator can get back the unfinished work an agent left on its machine when it stopped unexpectedly, if the files are still there.
     proof:
-      - Given an agent that stopped unexpectedly with unsaved work on its machine, when the machine can be reached, then that work is found before anything is cleaned up, is marked as unchecked, and can be given to another agent.
+      - Given an agent that stopped unexpectedly with unsaved work on its machine, when the machine can be reached and the files are still there, then that work is found before anything is cleaned up, is marked as unchecked, and can be given to another agent.
       - Given work that could not be rescued or may be half-written, when the rescue ends, then you are told which work that is.
+      - Given rescued work that a lead has not reviewed, when you look for it outside the machine it was on, then it has not been pushed anywhere.
   - id: P-65
     name: ABANDON
     rev: 1
@@ -207,6 +208,7 @@ promises:
     statement: An operator can leave a program lead to coordinate the leads of several projects.
     proof:
       - Given two projects where one needs what the other makes, when you leave the program lead to it, then both do their part without you carrying anything between them.
+      - Given two projects whose plans conflict, when you leave the program lead to it, then the conflict is settled, and the program lead tells you what was decided and why.
   - id: P-19
     name: NEW_LEAD
     rev: 1
@@ -217,6 +219,7 @@ promises:
     statement: An operator can replace a project's lead without losing track of its open work.
     proof:
       - Given a lead with work it has handed out, when another agent takes over as lead, then the new lead can see and direct all of that work.
+      - Given a lead that has been replaced, when it tries to act as lead again, then it is refused.
   - id: P-56
     name: ADD_AGENTS
     rev: 1
@@ -228,6 +231,7 @@ promises:
     proof:
       - Given a project below its limit where leads may add and retire agents, when its lead adds an agent, then the agent joins without you being asked.
       - Given a project at its limit, when its lead tries to add an agent, then it is refused.
+      - Given a project with no limit set, when its lead tries to add an agent, then it is refused and told that a limit must be set first.
   - id: P-61
     name: LEAD_RETIRES
     rev: 1
@@ -323,7 +327,7 @@ promises:
     topics: [Oversight, Screen & UX]
     statement: An operator can see which agents are present and what each is doing.
     proof:
-      - Given one agent working and one idle, when you look, then both are listed, with what the first is working on and the second shown as idle.
+      - Given one agent working, one idle and one away, when you look, then all three are listed, with what the first is working on, the second shown as idle and the third shown as away.
   - id: P-27
     name: HEALTH
     rev: 1
@@ -345,7 +349,7 @@ promises:
     topics: [Oversight, Messaging & work]
     statement: An operator sees a stalled or blocked piece of work against the Promise it delays.
     proof:
-      - Given a stalled piece of work that serves a Promise, when you look, then you see that piece of work and the Promise it delays.
+      - Given one stalled and one blocked piece of work that serve different Promises, when you look, then you see each one with the Promise it delays.
   - id: P-29
     name: WAIT
     rev: 1
@@ -386,9 +390,9 @@ promises:
     topics: [Oversight, Messaging & work]
     statement: An operator can count on a ruling reaching the work that waits for it, and can see that it did.
     proof:
-      - Given work waiting for your ruling, when you rule, then the agent gets it, and you see that it did and that the work is no longer waiting for you.
+      - Given an agent that is present and has work waiting for your ruling, when you rule, then the agent gets it, and you see that it did and that the work is no longer waiting for you.
       - Given an agent that is away when you rule, when you look, then you see that the ruling has not reached it yet.
-      - Given a ruling that has not reached an agent, when the agent comes back or its work goes to another agent, then whoever has the work gets the ruling.
+      - Given a ruling that has not reached an agent, when the agent comes back or its work goes to another agent, then whoever has the work gets the ruling, and you see that they did.
   - id: P-62
     name: HIGH_WATER
     rev: 1
@@ -416,9 +420,9 @@ promises:
     parents: [P-3]
     roles: [Operator]
     topics: [Security, Joining]
-    statement: An operator approves before any agent takes the most powerful role.
+    statement: An operator approves before any agent becomes the lead of a project or a program.
     proof:
-      - Given an agent that asks to be a project's lead, when you have not approved it, then it does not become lead.
+      - Given an agent that asks to be the lead of a project or a program, when you have not approved it, then it does not become lead.
       - Given the same agent, when you approve it, then it becomes lead.
   - id: P-83
     name: CUT_OFF
@@ -429,8 +433,9 @@ promises:
     topics: [Security]
     statement: An operator can cut off an agent or a machine so that it can do nothing more on the bus.
     proof:
-      - Given an agent you have cut off, when it next tries to use the bus, then it is refused.
+      - Given an agent that is working, when you cut it off, then everything it tries on the bus from then on is refused.
       - Given a lost machine you have cut off, when it connects again, then no agent on it can do anything on the bus until you allow it.
+      - Given an agent with open work, when you cut it off, then that work is still open and can be given to another agent.
   - id: P-38
     name: LIMITS
     rev: 1
@@ -440,7 +445,7 @@ promises:
     topics: [Screen & UX]
     statement: An admin can set up projects and programs, with their names and seat limits, in one screen.
     proof:
-      - Given a new project and a new program, when you set their names and seat limits in the screen, then both exist with the names and limits you set.
+      - Given no project and no program, when you enter a name for each and the project's seat limit in the screen, then both exist as you entered them.
   - id: P-64
     name: ROSTER_CHOICE
     rev: 1
@@ -462,7 +467,7 @@ promises:
     topics: [Install & upgrade, Joining, Providers]
     statement: An admin can set up a machine for its Claude and Codex agents with one installer.
     proof:
-      - Given a machine that has never been used with the bus, when the installer finishes, then a Claude agent and a Codex agent on it can each join a project.
+      - Given a bus running on one machine and a second machine that has never been used with it, when the installer finishes on the second, then a Claude agent and a Codex agent on it can each join a project.
   - id: P-40
     name: SETUP
     rev: 1
@@ -482,7 +487,7 @@ promises:
     topics: [Install & upgrade]
     statement: An admin can upgrade the bus in place as one package.
     proof:
-      - Given a bus with projects and open work, when you upgrade it with one package, then the new version is running and that work carries on.
+      - Given a bus with projects and open work, when you upgrade it with one package, then that same bus is running the new version and that work carries on.
   - id: P-42
     name: FAILED_UPGRADE
     rev: 1
@@ -493,7 +498,7 @@ promises:
     statement: An admin still has a working bus when an upgrade fails.
     proof:
       - Given a new version that cannot start on the existing data, when you upgrade, then the previous version is running again with that data.
-      - Given an upgrade that fails after the new version has taken messages, when you follow the recovery it gives you, then the bus is working and those messages are still there.
+      - Given an upgrade that fails after the new version has accepted anything new, when you follow the recovery it gives you, then the bus is working and nothing it accepted is missing.
   - id: P-84
     name: RECOVER
     rev: 1
@@ -503,8 +508,8 @@ promises:
     topics: [Install & upgrade]
     statement: An admin can bring the bus back on another machine from a backup, and is told what was lost.
     proof:
-      - Given a backup and a machine that has never run the bus, when you bring the bus back there, then the projects, open work and rulings in the backup are there and agents can join again.
-      - Given messages sent after the backup was made, when the bus is back, then you are told the time from which anything sent is lost.
+      - Given a backup and a machine that has never run the bus, when you bring the bus back there, then the projects, open work, messages and rulings in the backup are there and agents can join again.
+      - Given messages sent after the backup was made, when the bus is back, then you and the operators it serves are told the time from which messages may be lost.
   - id: S-1
     name: PROJECT_WALL
     rev: 1
@@ -528,7 +533,7 @@ promises:
     roles: [Admin]
     applies_to: [Install & upgrade]
     statement: An admin never loses projects, agents or messages by upgrading.
-    proof: ["Counts and contents match before and after an upgrade, including which work is open, who has it and what was ruled."]
+    proof: ["After an upgrade, everything from before it is still there with the same contents, and so is anything the bus accepted during it, including which work is open, who has it and what was ruled."]
   - id: S-4
     name: KEEP_SETTINGS
     rev: 1
@@ -639,4 +644,4 @@ promises:
     type: not-supported
     roles: [Operator]
     topics: [Messaging & work, Agent lifecycle]
-    statement: An operator cannot get back work that existed only on a machine or disk that is lost.
+    statement: An operator cannot get back work that existed only on a machine or disk that is lost, or in files that were erased.
