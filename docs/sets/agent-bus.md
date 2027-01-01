@@ -3,7 +3,7 @@
 Planned. Last approved on 2027-01-01 as the current draft. It does not say what works today.
 Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 
-72 Promises in four tiers, 9 Standing Promises, 8 not supported.
+73 Promises in four tiers, 9 Standing Promises, 9 not supported.
 
 It follows the [version 1.0 set](agent-bus-1.0.md): it holds everything in 1.0 and what is wanted later, not yet split into releases.
 
@@ -44,6 +44,9 @@ A Promise with two parents appears under each; its details are shown once.
       - **P-60 LAST_GOOD**: An operator can have interrupted work continue from its last known good state.
         - Proof: Given work whose agent vanished, when another agent takes it over, then it can reach the last recorded good state, continues from it, and is told that anything later is unknown.
         - Proof: Given work with no recorded good state, when another agent takes it over, then it is told so before it starts.
+      - **P-85 LEFT_BEHIND**: An operator can get back the unfinished work an agent left on its machine when it stopped unexpectedly, if the machine and its disk survive.
+        - Proof: Given an agent that stopped unexpectedly with unsaved work on its machine, when the machine can be reached, then that work is found before anything is cleaned up, is marked as unchecked, and can be given to another agent.
+        - Proof: Given work that could not be rescued or may be half-written, when the rescue ends, then you are told which work that is.
     - **P-65 ABANDON**: An operator can have open work abandoned, with who decided and why on record.
       - Proof: Given open work, when you or the project's lead abandon it, then it shows as abandoned, not as finished, with who decided, when and why.
       - Proof: Given an attempt to abandon work without a reason, then it is refused.
@@ -226,19 +229,20 @@ A Promise with two parents appears under each; its details are shown once.
 - **P-78 NO_OTHER_SYSTEM**: An admin cannot count on the bus working on any system other than Linux, macOS or Windows.
 - **P-79 UPGRADE_WORK**: An admin cannot count on every upgrade working without changes on their side.
 - **P-80 NOT_HACKPROOF**: An operator or admin cannot count on the bus withstanding every attack.
+- **P-86 NO_LOST_DISK**: An operator cannot get back work that existed only on a machine or disk that is lost.
 
 ## By area
 
 | Area | Promises |
 | --- | --- |
-| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-66 ON_COURSE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-81 ONE_OWNER, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-82 RULING_LANDS, P-34 PHONE, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-67 DRIFT, P-69 RIGOR, P-68 TOO_LONG, P-70 KEEP_GOING, P-71 RULE_ONCE, P-72 OPTIONS, P-73 WAITED, P-75 YOUR_TASKS, P-35 ROLE, P-83 CUT_OFF, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, S-9 NO_PERMISSION_BY_MESSAGE, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE, P-76 NO_GUESSED_SKILL, P-77 NO_COSTS, P-80 NOT_HACKPROOF |
+| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-66 ON_COURSE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-85 LEFT_BEHIND, P-65 ABANDON, P-81 ONE_OWNER, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-82 RULING_LANDS, P-34 PHONE, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-67 DRIFT, P-69 RIGOR, P-68 TOO_LONG, P-70 KEEP_GOING, P-71 RULE_ONCE, P-72 OPTIONS, P-73 WAITED, P-75 YOUR_TASKS, P-35 ROLE, P-83 CUT_OFF, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, S-9 NO_PERMISSION_BY_MESSAGE, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE, P-76 NO_GUESSED_SKILL, P-77 NO_COSTS, P-80 NOT_HACKPROOF, P-86 NO_LOST_DISK |
 | Admin | P-4 RUN, P-10 FULL, P-20 SIGNAL, P-27 HEALTH, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-38 LIMITS, P-64 ROSTER_CHOICE, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, P-84 RECOVER, S-3 KEEP_ON_UPGRADE, S-4 KEEP_SETTINGS, S-8 EVERY_SYSTEM, P-45 NO_ROLLBACK, P-77 NO_COSTS, P-78 NO_OTHER_SYSTEM, P-79 UPGRADE_WORK, P-80 NOT_HACKPROOF |
 | Joining | P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-56 ADD_AGENTS, P-35 ROLE, P-36 UNAPPROVE, P-39 INSTALL |
-| Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-81 ONE_OWNER, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-57 KEEP_WORK, P-28 STALL, P-29 WAIT, P-82 RULING_LANDS, P-69 RIGOR, P-70 KEEP_GOING, P-43 MIXED, P-76 NO_GUESSED_SKILL |
+| Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-85 LEFT_BEHIND, P-65 ABANDON, P-81 ONE_OWNER, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-57 KEEP_WORK, P-28 STALL, P-29 WAIT, P-82 RULING_LANDS, P-69 RIGOR, P-70 KEEP_GOING, P-43 MIXED, P-76 NO_GUESSED_SKILL, P-86 NO_LOST_DISK |
 | Wake | P-15 ACTS, P-34 PHONE, P-47 NO_CODEX_WAKE |
 | Security | P-3 CONTROL, P-9 ASKS, P-20 SIGNAL, P-35 ROLE, P-83 CUT_OFF, P-36 UNAPPROVE, P-37 RULES, P-64 ROSTER_CHOICE, P-44 CODEXOK, P-46 NO_LOCAL_WALL, P-80 NOT_HACKPROOF |
 | Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-73 WAITED, P-75 YOUR_TASKS, P-38 LIMITS, P-64 ROSTER_CHOICE |
 | Install & upgrade | P-4 RUN, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, P-84 RECOVER, P-45 NO_ROLLBACK, P-78 NO_OTHER_SYSTEM, P-79 UPGRADE_WORK |
 | Providers | P-5 VENDOR, P-39 INSTALL, P-43 MIXED, P-44 CODEXOK, P-47 NO_CODEX_WAKE |
 | Oversight | P-2 SEE, P-66 ON_COURSE, P-14 OPENWK, P-65 ABANDON, P-58 LEAD_TOLD, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-82 RULING_LANDS, P-34 PHONE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-67 DRIFT, P-69 RIGOR, P-68 TOO_LONG, P-70 KEEP_GOING, P-71 RULE_ONCE, P-72 OPTIONS, P-73 WAITED, P-75 YOUR_TASKS, P-77 NO_COSTS |
-| Agent lifecycle | P-59 CARRY_ON, P-60 LAST_GOOD, P-81 ONE_OWNER, P-19 NEW_LEAD, P-61 LEAD_RETIRES, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-50 ATTENTION, P-51 WHY_QUIET, P-53 RESPONDING, P-54 WHERE_TO_GO, P-63 AGENT_HISTORY, P-64 ROSTER_CHOICE |
+| Agent lifecycle | P-59 CARRY_ON, P-60 LAST_GOOD, P-85 LEFT_BEHIND, P-81 ONE_OWNER, P-19 NEW_LEAD, P-61 LEAD_RETIRES, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-50 ATTENTION, P-51 WHY_QUIET, P-53 RESPONDING, P-54 WHERE_TO_GO, P-63 AGENT_HISTORY, P-64 ROSTER_CHOICE, P-86 NO_LOST_DISK |

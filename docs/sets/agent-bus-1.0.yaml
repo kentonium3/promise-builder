@@ -154,6 +154,17 @@ promises:
     proof:
       - Given work whose agent vanished, when another agent takes it over, then it can reach the last recorded good state, continues from it, and is told that anything later is unknown.
       - Given work with no recorded good state, when another agent takes it over, then it is told so before it starts.
+  - id: P-85
+    name: LEFT_BEHIND
+    rev: 1
+    type: promise
+    parents: [P-59]
+    roles: [Operator]
+    topics: [Messaging & work, Agent lifecycle]
+    statement: An operator can get back the unfinished work an agent left on its machine when it stopped unexpectedly, if the machine and its disk survive.
+    proof:
+      - Given an agent that stopped unexpectedly with unsaved work on its machine, when the machine can be reached, then that work is found before anything is cleaned up, is marked as unchecked, and can be given to another agent.
+      - Given work that could not be rescued or may be half-written, when the rescue ends, then you are told which work that is.
   - id: P-65
     name: ABANDON
     rev: 1
@@ -622,3 +633,10 @@ promises:
     roles: [Operator, Admin]
     topics: [Security]
     statement: An operator or admin cannot count on the bus withstanding every attack.
+  - id: P-86
+    name: NO_LOST_DISK
+    rev: 1
+    type: not-supported
+    roles: [Operator]
+    topics: [Messaging & work, Agent lifecycle]
+    statement: An operator cannot get back work that existed only on a machine or disk that is lost.
