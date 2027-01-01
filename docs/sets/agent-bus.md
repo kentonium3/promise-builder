@@ -1,6 +1,6 @@
 # Agent-bus Promise set (worked example)
 
-Planned. Last approved on 2026-12-30 as the current draft. It does not say what works today.
+Planned. Last approved on 2026-12-31 as the current draft. It does not say what works today.
 Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 
 69 Promises in four tiers, 8 Standing Promises, 8 not supported.
@@ -8,8 +8,6 @@ Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 Version 1.0 is a working assumption, not decided.
 
 P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30. Their IDs are not used again.
-
-P-66 to P-80 were proposed on 2026-12-31 and await approval.
 
 P-17 PROJECT_LEAD and P-18 PROGRAM_LEAD are defined in [lead-roles.md](../lead-roles.md).
 

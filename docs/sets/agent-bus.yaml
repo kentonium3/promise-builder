@@ -1,7 +1,6 @@
-# Worked example for the Promise standard, draft 0.11. Planned. Last approved on 2026-12-30 as the current draft.
+# Worked example for the Promise standard, draft 0.11. Planned. Last approved on 2026-12-31 as the current draft.
 # This file is the source. agent-bus.md is a readable copy made from it.
 # P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30. Their IDs are not used again.
-# P-66 to P-80 were proposed on 2026-12-31 and await approval.
 # It says nothing about what works today: a Promise carries no status (R-8).
 for: agent-bus
 version: "1.0"         # working assumption, not decided
