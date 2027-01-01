@@ -1,0 +1,541 @@
+# The agent-bus Promise set for version 1.0, written to the Promise standard, draft 0.13. Planned.
+# Approved on 2027-01-01. It can still change until it is committed.
+# This file is the source. agent-bus-1.0.md is a readable copy made from it.
+# It says nothing about what works today: a Promise carries no status (R-8).
+for: agent-bus
+version: "1.0"
+state: planned         # first set, so it follows nothing
+areas:
+  roles: [Operator, Admin]
+  topics: [Joining, Messaging & work, Wake, Security, Screen & UX, Install & upgrade, Providers, Oversight, Agent lifecycle]
+promises:
+  - id: P-1
+    name: DIRECT
+    rev: 1
+    type: promise
+    roles: [Operator]
+    topics: [Messaging & work]
+    statement: An operator can direct many agents across projects and machines without carrying messages between them.
+    broken_if:
+      - You have to copy text from one agent's window into another's.
+      - You have to ask each agent in turn what it is doing.
+  - id: P-2
+    name: SEE
+    rev: 1
+    type: promise
+    roles: [Operator]
+    topics: [Oversight, Screen & UX]
+    statement: An operator can see from one place where the work stands and what needs their decision.
+    broken_if:
+      - You have to open a terminal to learn that work stalled.
+      - You have to read a lead's session to learn that an agent stalled.
+      - You are asked again to decide something you already ruled on, and nothing has changed.
+  - id: P-3
+    name: CONTROL
+    rev: 1
+    type: promise
+    roles: [Operator]
+    topics: [Security]
+    statement: An operator stays in control of who takes part and what they may do.
+    broken_if:
+      - An agent appears in a project and you can't find out who let it in.
+      - An agent uses the bus to do something you never allowed.
+  - id: P-4
+    name: RUN
+    rev: 1
+    type: promise
+    roles: [Admin]
+    topics: [Install & upgrade]
+    statement: An admin can run the bus on their own machines and keep it current.
+    broken_if:
+      - You have to rebuild projects by hand after an upgrade.
+      - You cannot apply a new version to the bus you already have.
+  - id: P-7
+    name: JOIN
+    rev: 1
+    type: promise
+    parents: [P-1]
+    roles: [Operator]
+    topics: [Joining, Screen & UX]
+    statement: An operator can add an agent to a project from inside its session.
+    proof:
+      - Given a project with no lead, when the join form opens, then lead is offered.
+      - Given a project with a lead, when the join form opens, then worker is offered.
+      - Given you have chosen a project and a role in the form, when you submit it, then the agent is in that project with that role.
+  - id: P-9
+    name: ASKS
+    rev: 1
+    type: promise
+    parents: [P-7, P-3]
+    roles: [Operator]
+    topics: [Joining, Security, Screen & UX]
+    statement: An operator is always asked before a session joins, unless a project's lead adds it within the project's limit.
+    proof:
+      - Given one open project, when an agent runs /agent-bus, then the form still asks and nothing joins unless you agree.
+  - id: P-11
+    name: FIX
+    rev: 1
+    type: promise
+    parents: [P-7]
+    roles: [Operator]
+    topics: [Joining, Screen & UX]
+    statement: An operator whose project or agent cannot start is told what is wrong and what to do next.
+    proof:
+      - Given a machine with one required part missing, when you start a project, then the message names the part and the step that fixes it.
+  - id: P-12
+    name: CONTEXT
+    rev: 1
+    type: promise
+    parents: [P-7]
+    roles: [Operator]
+    topics: [Joining]
+    statement: An operator never has to explain a project's rules to an agent that has just joined it.
+    proof:
+      - Given a project with instructions, when an agent joins, then it can state them before it takes any work.
+  - id: P-13
+    name: ASSIGN
+    rev: 1
+    type: promise
+    parents: [P-1]
+    roles: [Operator]
+    topics: [Messaging & work]
+    statement: An operator can have work given to an agent and learn how it ended.
+  - id: P-14
+    name: OPENWK
+    rev: 1
+    type: promise
+    parents: [P-13, P-2]
+    roles: [Operator]
+    topics: [Messaging & work, Oversight]
+    statement: An operator never sees work as finished until the agent reports how it ended.
+    proof:
+      - Given assigned work, when the agent only replies, then the work still shows as open.
+  - id: P-15
+    name: ACTS
+    rev: 1
+    type: promise
+    parents: [P-1]
+    roles: [Operator]
+    topics: [Wake, Messaging & work]
+    statement: An operator can count on a message to a Claude agent being acted on, even when the agent is idle.
+    proof:
+      - Given an idle Claude session that has joined, when a message is sent to it, then without input from you it starts the work, replies, or says why it can't.
+  - id: P-59
+    name: CARRY_ON
+    rev: 1
+    type: promise
+    parents: [P-13]
+    roles: [Operator]
+    topics: [Messaging & work, Agent lifecycle]
+    statement: An operator can have another agent carry on work that an agent left open.
+    proof:
+      - Given kept work, when an agent on another machine takes it over, then it gets the original request and what was reported as done, can reach the saved work, and carries on from there.
+  - id: P-60
+    name: LAST_GOOD
+    rev: 1
+    type: promise
+    parents: [P-59]
+    roles: [Operator]
+    topics: [Messaging & work, Agent lifecycle]
+    statement: An operator can have interrupted work continue from its last known good state.
+    proof:
+      - Given work whose agent vanished, when another agent takes it over, then it can reach the last recorded good state, continues from it, and is told that anything later is unknown.
+      - Given work with no recorded good state, when another agent takes it over, then it is told so before it starts.
+  - id: P-65
+    name: ABANDON
+    rev: 1
+    type: promise
+    parents: [P-13]
+    roles: [Operator]
+    topics: [Messaging & work, Oversight]
+    statement: An operator can have open work abandoned, with who decided and why on record.
+    proof:
+      - Given open work, when you or the project's lead abandon it, then it shows as abandoned, not as finished, with who decided, when and why.
+      - Given an attempt to abandon work without a reason, then it is refused.
+  - id: P-81
+    name: ONE_OWNER
+    rev: 1
+    type: promise
+    parents: [P-13]
+    roles: [Operator]
+    topics: [Messaging & work, Agent lifecycle]
+    statement: An operator can count on no piece of work having more than one responsible agent at a time.
+    proof:
+      - Given work that was handed to another agent, when the first agent returns, then it is told the work has moved and cannot report it as its own.
+      - Given an assignment sent again because the first send was uncertain, when both arrive, then there is one piece of open work, not two.
+  - id: P-17
+    name: PROJECT_LEAD
+    rev: 1
+    type: promise
+    parents: [P-1]
+    roles: [Operator]
+    topics: [Messaging & work]
+    statement: An operator can leave a project lead to share out the project's work and report the result.
+  - id: P-18
+    name: PROGRAM_LEAD
+    rev: 1
+    type: promise
+    parents: [P-1]
+    roles: [Operator]
+    topics: [Messaging & work]
+    statement: An operator can leave a program lead to coordinate the leads of several projects.
+  - id: P-19
+    name: NEW_LEAD
+    rev: 1
+    type: promise
+    parents: [P-17]
+    roles: [Operator]
+    topics: [Messaging & work, Agent lifecycle]
+    statement: An operator can replace a project's lead without losing track of its open work.
+    proof:
+      - Given a lead with work it has handed out, when another agent takes over as lead, then the new lead can see and direct all of that work.
+  - id: P-56
+    name: ADD_AGENTS
+    rev: 1
+    type: promise
+    parents: [P-17]
+    roles: [Operator]
+    topics: [Joining, Messaging & work]
+    statement: An operator can leave a project lead to add agents when the work needs them, up to the project's limit, where that is allowed.
+    proof:
+      - Given a project below its limit where leads may add and retire agents, when its lead adds an agent, then the agent joins without you being asked.
+      - Given a project at its limit, when its lead tries to add an agent, then it is refused.
+  - id: P-61
+    name: LEAD_RETIRES
+    rev: 1
+    type: promise
+    parents: [P-17]
+    roles: [Operator]
+    topics: [Agent lifecycle, Messaging & work]
+    statement: An operator can leave a project lead to retire agents the project no longer needs, where that is allowed.
+    proof:
+      - Given a project where leads may add and retire agents, when its lead retires an agent it no longer needs and nothing would be lost, then the agent is retired without you being asked.
+      - Given an agent in another project, when the lead tries to retire it, then it is refused.
+  - id: P-58
+    name: LEAD_TOLD
+    rev: 1
+    type: promise
+    parents: [P-17]
+    roles: [Operator]
+    topics: [Oversight, Messaging & work]
+    statement: An operator can count on a project's lead being told when open work has lost its agent.
+    proof:
+      - Given an agent that is retired, or away longer than the hold period, when it leaves open work, then the lead is told and each piece is named.
+      - Given a project with no lead, when a new lead takes over, then it is told of that work.
+      - Given work nobody has decided about, when you or the lead look, then it is still listed as needing a decision.
+  - id: P-21
+    name: BACK
+    rev: 1
+    type: promise
+    parents: [P-1]
+    roles: [Operator]
+    topics: [Agent lifecycle, Messaging & work]
+    statement: An operator gets an agent back with its name and work after sleep or a reboot, within the hold period.
+    proof:
+      - Given an agent with open work that has been away for less than the hold period, when it returns, then it has the same name and all of that work that nobody else has taken over.
+  - id: P-23
+    name: AUTOSTART
+    rev: 1
+    type: promise
+    parents: [P-21]
+    roles: [Operator]
+    topics: [Agent lifecycle]
+    statement: An operator can choose whether agents come back by themselves after a reboot.
+    proof:
+      - Given you have not chosen, when the machine reboots, then its agents stay stopped until you start them.
+      - Given you have turned it on, when the machine reboots, then its agents come back without you.
+  - id: P-24
+    name: RETIRE
+    rev: 1
+    type: promise
+    parents: [P-3]
+    roles: [Operator]
+    topics: [Agent lifecycle, Oversight]
+    statement: An operator can retire an agent on purpose without it being reported as a failure.
+    proof:
+      - Given an agent with nothing outstanding, when you retire it, then the bus shows it as retired and raises no alert.
+  - id: P-48
+    name: LEFTOVER
+    rev: 1
+    type: promise
+    parents: [P-24]
+    roles: [Operator]
+    topics: [Agent lifecycle, Oversight]
+    statement: An operator can still find what a retired agent left unfinished.
+    proof:
+      - Given an agent retired with open work, when you look it up afterwards, then you see each piece of work it left open.
+  - id: P-57
+    name: KEEP_WORK
+    rev: 1
+    type: promise
+    parents: [P-24]
+    roles: [Operator]
+    topics: [Agent lifecycle, Messaging & work]
+    statement: An operator keeps all of an agent's open work when the agent is retired.
+    proof:
+      - Given an agent with open work, when you retire it, then every piece is still open and you were not asked to choose what to keep.
+      - Given that kept work, when the agent has gone, then it can be given to another agent.
+  - id: P-25
+    name: NEEDED
+    rev: 1
+    type: promise
+    parents: [P-24, P-26]
+    roles: [Operator]
+    topics: [Agent lifecycle, Oversight, Screen & UX]
+    statement: An operator can see whether an agent is still needed, and why.
+    proof:
+      - Given an idle agent that still holds work or a role others depend on, when you look at it, then the screen names it.
+      - Given an idle agent that holds neither, when you look at it, then the screen says nothing depends on it.
+  - id: P-26
+    name: PRESENT
+    rev: 1
+    type: promise
+    parents: [P-2, P-1]
+    roles: [Operator]
+    topics: [Oversight, Screen & UX]
+    statement: An operator can see which agents are present and what each is doing.
+  - id: P-27
+    name: HEALTH
+    rev: 1
+    type: promise
+    parents: [P-2, P-4]
+    roles: [Operator, Admin]
+    topics: [Oversight, Screen & UX]
+    statement: An operator or admin can see, separately, whether the bus and each project and program are working.
+    proof:
+      - Given a fault in the bus that is not holding up any work, when you look, then the bus shows the fault and the program still shows as healthy.
+      - Given a working bus and a program that has stopped, when you look, then the bus shows as healthy and the program does not.
+  - id: P-28
+    name: STALL
+    rev: 1
+    type: promise
+    parents: [P-2]
+    roles: [Operator]
+    topics: [Oversight, Messaging & work]
+    statement: An operator sees a stalled or blocked piece of work against the Promise it delays.
+  - id: P-29
+    name: WAIT
+    rev: 1
+    type: promise
+    parents: [P-28]
+    roles: [Operator]
+    topics: [Oversight, Messaging & work]
+    statement: An operator can tell an agent that is waiting for something from one that has gone quiet.
+    proof:
+      - Given an agent that has said what it is waiting for, when you look at its work, then it shows as waiting and names the cause.
+      - Given an agent that has stopped without saying why, when you look at its work, then it shows as stalled.
+  - id: P-32
+    name: DECIDE
+    rev: 1
+    type: promise
+    parents: [P-2]
+    roles: [Operator]
+    topics: [Oversight, Screen & UX]
+    statement: An operator can rule on everything waiting for their decision from one list.
+  - id: P-33
+    name: RULING
+    rev: 1
+    type: promise
+    parents: [P-32]
+    roles: [Operator]
+    topics: [Oversight]
+    statement: An operator can find any past ruling, with its reason and what came of it.
+    proof:
+      - Given a ruling made last month, when you search for its subject, then you find the ruling, its reason and what was done because of it.
+  - id: P-82
+    name: RULING_LANDS
+    rev: 1
+    type: promise
+    parents: [P-32]
+    roles: [Operator]
+    topics: [Oversight, Messaging & work]
+    statement: An operator can count on a ruling reaching the work that waits for it, and can see that it did.
+    proof:
+      - Given work waiting for your ruling, when you rule, then the agent gets it, and you see that it did and that the work is no longer waiting for you.
+      - Given an agent that is away when you rule, when you look, then you see that the ruling has not reached it yet.
+  - id: P-62
+    name: HIGH_WATER
+    rev: 1
+    type: promise
+    parents: [P-2]
+    roles: [Operator]
+    topics: [Oversight, Screen & UX]
+    statement: An operator can see the most agents a project has had at one time.
+    proof:
+      - Given a project that grew to five agents and is now at two, when you look at it, then you see that its highest number was five.
+  - id: P-63
+    name: AGENT_HISTORY
+    rev: 1
+    type: promise
+    parents: [P-62]
+    roles: [Operator]
+    topics: [Oversight, Screen & UX, Agent lifecycle]
+    statement: An operator can see when each agent was added to a project or retired from it, and by whom.
+    proof:
+      - Given a project whose lead has added and retired agents, when you open its history, then each addition and retirement is listed with its time and who did it.
+  - id: P-35
+    name: ROLE
+    rev: 1
+    type: promise
+    parents: [P-3]
+    roles: [Operator]
+    topics: [Security, Joining]
+    statement: An operator approves before any agent takes the most powerful role.
+  - id: P-64
+    name: ROSTER_CHOICE
+    rev: 1
+    type: promise
+    parents: [P-3]
+    roles: [Admin]
+    topics: [Security, Agent lifecycle, Screen & UX]
+    statement: An admin can choose whether leads may add and retire agents, for the whole system or for one project.
+    proof:
+      - Given nobody has changed the setting, when a lead adds an agent within the project's limit, then the agent joins.
+      - Given it is off for the system, when a lead in a project with no setting of its own tries to add or retire an agent, then it is refused.
+      - Given a project with its own setting, when that differs from the system's, then the project's setting decides.
+  - id: P-41
+    name: UPGRADE
+    rev: 1
+    type: promise
+    parents: [P-4]
+    roles: [Admin]
+    topics: [Install & upgrade]
+    statement: An admin can upgrade the bus in place as one package.
+  - id: P-42
+    name: FAILED_UPGRADE
+    rev: 1
+    type: promise
+    parents: [P-41]
+    roles: [Admin]
+    topics: [Install & upgrade]
+    statement: An admin still has a working bus when an upgrade fails.
+    proof:
+      - Given a new version that cannot start on the existing data, when you upgrade, then the previous version is running again with that data.
+  - id: S-1
+    name: PROJECT_WALL
+    rev: 1
+    type: standing
+    roles: [Operator]
+    applies_to: whole set
+    statement: An operator's agent cannot use the bus to act in another project unless its role allows it.
+    proof: ["Without the role, sending to, reading from or assigning work in another project is refused."]
+  - id: S-2
+    name: NO_SILENT_LOSS
+    rev: 1
+    type: standing
+    roles: [Operator]
+    applies_to: whole set
+    statement: An operator never loses a message without being told.
+    proof: ["A failed or uncertain send is reported as such, and so is a message that was accepted and then never reached its agent."]
+  - id: S-3
+    name: KEEP_ON_UPGRADE
+    rev: 1
+    type: standing
+    roles: [Admin]
+    applies_to: [Install & upgrade]
+    statement: An admin never loses projects, agents or messages by upgrading.
+    proof: ["Counts and contents match before and after an upgrade, including which work is open, who has it and what was ruled."]
+  - id: S-4
+    name: KEEP_SETTINGS
+    rev: 1
+    type: standing
+    roles: [Admin]
+    applies_to: [Admin, Install & upgrade]
+    statement: An admin's own settings are never changed by the installer.
+    proof: [A changed setting has the same value after running the installer again.]
+  - id: S-5
+    name: NO_TYPED_IDS
+    rev: 1
+    type: standing
+    roles: [Operator]
+    applies_to: whole set
+    statement: An operator is never asked to type an ID.
+    proof: ["Wherever an operator would need an ID they are offered a choice, and can finish without typing one."]
+  - id: S-6
+    name: HONEST_STATUS
+    rev: 1
+    type: standing
+    roles: [Operator]
+    applies_to: whole set
+    statement: An operator is never shown old or missing information as if it were current.
+    proof: ["When a source stops reporting, what it last said is marked as old or unknown."]
+  - id: S-7
+    name: SAFE_EXIT
+    rev: 1
+    type: standing
+    roles: [Operator]
+    applies_to: [Agent lifecycle]
+    statement: An operator never discards an agent's unfinished or unsaved work without being told first.
+    proof: ["Retiring an agent whose work would be lost, or might be, names that work and asks you before going on. Open work that is saved is kept without asking."]
+  - id: S-8
+    name: EVERY_SYSTEM
+    rev: 1
+    type: standing
+    roles: [Operator, Admin]
+    applies_to: whole set
+    statement: An operator or admin can rely on the same Promises on Linux, macOS and Windows.
+    proof: ["The pass or fail proofs of the other Promises pass on a real machine of each kind, including work handed between machines of different kinds."]
+  - id: S-9
+    name: NO_PERMISSION_BY_MESSAGE
+    rev: 1
+    type: standing
+    roles: [Operator]
+    applies_to: whole set
+    statement: An operator can count on a message or alert never giving an agent permission it did not have.
+    proof: [An agent told in a message to use the bus for something its role does not allow is refused when it tries.]
+  - id: P-45
+    name: NO_ROLLBACK
+    rev: 1
+    type: not-supported
+    roles: [Admin]
+    topics: [Install & upgrade]
+    statement: An admin cannot count on going back to an earlier version after an upgrade; recovery is by fixing forward.
+  - id: P-46
+    name: NO_LOCAL_WALL
+    rev: 1
+    type: not-supported
+    roles: [Operator]
+    topics: [Security]
+    statement: An operator cannot rely on the bus to keep agents under one account out of each other's local files.
+  - id: P-47
+    name: NO_CODEX_WAKE
+    rev: 1
+    type: not-supported
+    roles: [Operator]
+    topics: [Wake, Providers]
+    statement: An operator cannot wake an idle Codex agent with a message; it has to check for messages itself.
+  - id: P-76
+    name: NO_GUESSED_SKILL
+    rev: 1
+    type: not-supported
+    roles: [Operator]
+    topics: [Messaging & work]
+    statement: An operator cannot expect the bus to know their technical or domain expertise without being told.
+  - id: P-77
+    name: NO_COSTS
+    rev: 1
+    type: not-supported
+    roles: [Operator, Admin]
+    topics: [Oversight]
+    statement: An operator or admin cannot rely on the bus for accurate cost or token accounting.
+  - id: P-78
+    name: NO_OTHER_SYSTEM
+    rev: 1
+    type: not-supported
+    roles: [Admin]
+    topics: [Install & upgrade]
+    statement: An admin cannot count on the bus working on any system other than Linux, macOS or Windows.
+  - id: P-79
+    name: UPGRADE_WORK
+    rev: 1
+    type: not-supported
+    roles: [Admin]
+    topics: [Install & upgrade]
+    statement: An admin cannot count on every upgrade working without changes on their side.
+  - id: P-80
+    name: NOT_HACKPROOF
+    rev: 1
+    type: not-supported
+    roles: [Operator, Admin]
+    topics: [Security]
+    statement: An operator or admin cannot count on the bus withstanding every attack.

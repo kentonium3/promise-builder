@@ -1,11 +1,11 @@
-# Agent-bus Promise set (worked example)
+# Agent-bus Promise set, after 1.0 (worked example)
 
-Planned. Last approved on 2026-12-31 as the current draft. It does not say what works today.
+Planned. Last approved on 2027-01-01 as the current draft. It does not say what works today.
 Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 
 70 Promises in four tiers, 9 Standing Promises, 8 not supported.
 
-Version 1.0 is a working assumption, not decided.
+It follows the [version 1.0 set](agent-bus-1.0.md): it holds everything in 1.0 and what is wanted later, not yet split into releases.
 
 P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30, and P-74 into P-27 on 2026-12-31. Their IDs are not used again.
 
