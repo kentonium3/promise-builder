@@ -1,14 +1,14 @@
 ---
 doc_type: rfc
 status: draft
-version: 0.13.0
+version: 0.14.0
 created: 2026-12-29
 ---
 
-# The Promise standard (draft 0.13)
+# The Promise standard (draft 0.14)
 
-**Status:** approved on 2027-01-01 as the current draft. It follows draft 0.12, approved on 2026-12-31, and settles
-that where a Promise sits in the tree belongs to the set, not to the Promise. Items marked **[proposed]** are the
+**Status:** approved on 2027-01-01 as the current draft. It follows draft 0.13, approved the same day, and makes
+R-3 agree with R-7: a change to a Promise's parents needs no new revision. Items marked **[proposed]** are the
 draft's own suggestion and have not been ruled on.
 
 ## 1. What this is for
@@ -159,7 +159,7 @@ false is broken. It is not edited or removed.
   change without a new revision, except in a committed set, which keeps the names it was committed with.
 - **R-3.** A Promise MUST have a revision number. A revision listed in a committed set, or named
   by a recorded result, MUST NOT change, and MUST stay readable. Any later edit MUST use a new revision
-  number, except a change to the name alone (R-2). Drafting edits before that need no history.
+  number, unless it changes only the name (R-2), the parents (R-7), or both. Drafting edits before that need no history.
 - **R-4.** Where a set lists a different revision of a Promise than the set it follows, it MUST say
   whether the Promise is reworded or changed between those two sets.
 - **R-5.** A Promise MUST have one statement, a type, and at least one role.
