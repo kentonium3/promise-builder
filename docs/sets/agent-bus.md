@@ -3,11 +3,11 @@
 Planned. Last approved on 2026-12-31 as the current draft. It does not say what works today.
 Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 
-69 Promises in four tiers, 8 Standing Promises, 8 not supported.
+70 Promises in four tiers, 9 Standing Promises, 8 not supported.
 
 Version 1.0 is a working assumption, not decided.
 
-P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30. Their IDs are not used again.
+P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30, and P-74 into P-27 on 2026-12-31. Their IDs are not used again.
 
 P-17 PROJECT_LEAD and P-18 PROGRAM_LEAD are defined in [lead-roles.md](../lead-roles.md).
 
@@ -16,8 +16,8 @@ P-17 PROJECT_LEAD and P-18 PROGRAM_LEAD are defined in [lead-roles.md](../lead-r
 A Promise with two parents appears under each; its details are shown once.
 
 - **P-1 DIRECT**: An operator can direct many agents across projects and machines without carrying messages between them.
-  - Broken if: You copy text from one agent's window into another's.
-  - Broken if: You ask each agent in turn what it is doing.
+  - Broken if: You have to copy text from one agent's window into another's.
+  - Broken if: You have to ask each agent in turn what it is doing.
   - **P-6 START**: An operator can start a new project and its lead in one place without writing files or looking anything up.
     - Proof: Given a machine that is set up and no project, when you answer plain questions, then the lead is in the new project and can be sent work.
     - Proof: Given the same start, when it finishes, then you have written no file and looked nothing up.
@@ -28,8 +28,9 @@ A Promise with two parents appears under each; its details are shown once.
   - **P-7 JOIN**: An operator can add an agent to a project from inside its session.
     - Proof: Given a project with no lead, when the join form opens, then lead is offered.
     - Proof: Given a project with a lead, when the join form opens, then worker is offered.
+    - Proof: Given you have chosen a project and a role in the form, when you submit it, then the agent is in that project with that role.
     - **P-9 ASKS**: An operator is always asked before a session joins, unless a project's lead adds it within the project's limit. *(also under P-3 CONTROL)*
-      - Proof: Given one open project, when an agent runs /agent-bus, then the form still asks and nothing joins until you answer.
+      - Proof: Given one open project, when an agent runs /agent-bus, then the form still asks and nothing joins unless you agree.
     - **P-10 FULL**: An operator or admin can see that a project is full before trying to join it. *(also under P-38 LIMITS)*
       - Proof: Given a project at its seat maximum, when the join form opens, then that project is shown as full and cannot be chosen.
     - **P-11 FIX**: An operator whose project or agent cannot start is told what is wrong and what to do next. *(also under P-6 START)*
@@ -38,15 +39,18 @@ A Promise with two parents appears under each; its details are shown once.
     - **P-14 OPENWK**: An operator never sees work as finished until the agent reports how it ended. *(also under P-2 SEE)*
       - Proof: Given assigned work, when the agent only replies, then the work still shows as open.
     - **P-59 CARRY_ON**: An operator can have another agent carry on work that an agent left open.
-      - Proof: Given kept work, when an agent on another machine takes it over, then it gets the original request and what was reported as done.
+      - Proof: Given kept work, when an agent on another machine takes it over, then it gets the original request and what was reported as done, can reach the saved work, and carries on from there.
       - **P-60 LAST_GOOD**: An operator can have interrupted work continue from its last known good state.
-        - Proof: Given work whose agent vanished, when another agent takes it over, then it is told the last recorded good state and that anything later is unknown.
+        - Proof: Given work whose agent vanished, when another agent takes it over, then it can reach the last recorded good state, continues from it, and is told that anything later is unknown.
         - Proof: Given work with no recorded good state, when another agent takes it over, then it is told so before it starts.
     - **P-65 ABANDON**: An operator can have open work abandoned, with who decided and why on record.
       - Proof: Given open work, when you or the project's lead abandon it, then it shows as abandoned, not as finished, with who decided, when and why.
       - Proof: Given an attempt to abandon work without a reason, then it is refused.
+    - **P-81 ONE_OWNER**: An operator can count on no piece of work having more than one responsible agent at a time.
+      - Proof: Given work that was handed to another agent, when the first agent returns, then it is told the work has moved and cannot report it as its own.
+      - Proof: Given an assignment sent again because the first send was uncertain, when both arrive, then there is one piece of open work, not two.
   - **P-15 ACTS**: An operator can count on a message to a Claude agent being acted on, even when the agent is idle.
-    - Proof: Given an idle Claude session that has joined, when a message is sent to it, then it starts reading without input from you.
+    - Proof: Given an idle Claude session that has joined, when a message is sent to it, then without input from you it starts the work, replies, or says why it can't.
   - **P-17 PROJECT_LEAD**: An operator can leave a project lead to share out the project's work and report the result.
     - **P-19 NEW_LEAD**: An operator can replace a project's lead without losing track of its open work.
       - Proof: Given a lead with work it has handed out, when another agent takes over as lead, then the new lead can see and direct all of that work.
@@ -54,7 +58,7 @@ A Promise with two parents appears under each; its details are shown once.
       - Proof: Given a project below its limit where leads may add and retire agents, when its lead adds an agent, then the agent joins without you being asked.
       - Proof: Given a project at its limit, when its lead tries to add an agent, then it is refused.
     - **P-61 LEAD_RETIRES**: An operator can leave a project lead to retire agents the project no longer needs, where that is allowed.
-      - Proof: Given a project where leads may add and retire agents, when its lead retires an agent it no longer needs, then the agent is retired without you being asked.
+      - Proof: Given a project where leads may add and retire agents, when its lead retires an agent it no longer needs and nothing would be lost, then the agent is retired without you being asked.
       - Proof: Given an agent in another project, when the lead tries to retire it, then it is refused.
     - **P-58 LEAD_TOLD**: An operator can count on a project's lead being told when open work has lost its agent.
       - Proof: Given an agent that is retired, or away longer than the hold period, when it leaves open work, then the lead is told and each piece is named.
@@ -65,7 +69,7 @@ A Promise with two parents appears under each; its details are shown once.
     - Proof: Given an app you have connected, when it sends an alert, then the agents you chose to hear it are told without you.
     - Proof: Given an app you have not connected, when it sends an alert, then the bus refuses it.
   - **P-21 BACK**: An operator gets an agent back with its name and work after sleep or a reboot, within the hold period.
-    - Proof: Given an agent with open work that has been away for less than the hold period, when it returns, then it has the same name and the same open work.
+    - Proof: Given an agent with open work that has been away for less than the hold period, when it returns, then it has the same name and all of that work that nobody else has taken over.
     - **P-23 AUTOSTART**: An operator can choose whether agents come back by themselves after a reboot.
       - Proof: Given you have not chosen, when the machine reboots, then its agents stay stopped until you start them.
       - Proof: Given you have turned it on, when the machine reboots, then its agents come back without you.
@@ -77,15 +81,14 @@ A Promise with two parents appears under each; its details are shown once.
     - Proof: Given a project waiting for your decision, when other work does not depend on it, then that work carries on.
     - Proof: Given you are away, when an agent finishes a piece of work and more is ready that does not need you, then the next piece is started.
 - **P-2 SEE**: An operator can see from one place where the work stands and what needs their decision.
-  - Broken if: You learn that work stalled by opening a terminal.
-  - Broken if: You learn that an agent stalled by reading its lead's session.
-  - Broken if: You are asked to decide something you already ruled on.
+  - Broken if: You have to open a terminal to learn that work stalled.
+  - Broken if: You have to read a lead's session to learn that an agent stalled.
+  - Broken if: You are asked again to decide something you already ruled on, and nothing has changed.
   - **P-14 OPENWK**: An operator never sees work as finished until the agent reports how it ended. *(also under P-13 ASSIGN)*
   - **P-26 PRESENT**: An operator can see which agents are present and what each is doing. *(also under P-1 DIRECT)*
-  - **P-27 HEALTH**: An operator or admin can see whether the bus and each project and program are working. *(also under P-4 RUN)*
-    - **P-74 TWO_HEALTHS**: An operator can see program health separately from system health.
-      - Proof: Given a fault in the system that is not holding up any work, when you look, then the system shows the fault and the program still shows as healthy.
-      - Proof: Given a working system and a program that has stopped, when you look, then the system shows as healthy and the program does not.
+  - **P-27 HEALTH**: An operator or admin can see, separately, whether the bus and each project and program are working. *(also under P-4 RUN)*
+    - Proof: Given a fault in the bus that is not holding up any work, when you look, then the bus shows the fault and the program still shows as healthy.
+    - Proof: Given a working bus and a program that has stopped, when you look, then the bus shows as healthy and the program does not.
   - **P-28 STALL**: An operator sees a stalled or blocked piece of work against the Promise it delays.
     - **P-29 WAIT**: An operator can tell an agent that is waiting for something from one that has gone quiet.
       - Proof: Given an agent that has said what it is waiting for, when you look at its work, then it shows as waiting and names the cause.
@@ -95,20 +98,23 @@ A Promise with two parents appears under each; its details are shown once.
   - **P-32 DECIDE**: An operator can rule on everything waiting for their decision from one list.
     - **P-33 RULING**: An operator can find any past ruling, with its reason and what came of it.
       - Proof: Given a ruling made last month, when you search for its subject, then you find the ruling, its reason and what was done because of it.
+    - **P-82 RULING_LANDS**: An operator can count on a ruling reaching the work that waits for it, and can see that it did.
+      - Proof: Given work waiting for your ruling, when you rule, then the agent gets it, and you see that it did and that the work is no longer waiting for you.
+      - Proof: Given an agent that is away when you rule, when you look, then you see that the ruling has not reached it yet.
     - **P-71 RULE_ONCE**: An operator can turn a repeated ruling into a rule and not be asked again.
       - Proof: Given a ruling you have made a rule for a program, when the same question comes up in one of its projects, then the rule is followed and you are not asked.
-      - Proof: Given a question the rule does not cover, when it comes up, then you are asked.
+      - Proof: Given a question that needs your judgment and that no rule or earlier ruling settles, when it comes up, then you are asked.
     - **P-73 WAITED**: An operator can see how often, and for how long, work has waited on them.
       - Proof: Given work that waited on you twice and has since moved on, when you look at its history, then both waits are listed with how long each lasted.
   - **P-34 PHONE**: An operator gets a decision that needs them on their phone.
   - **P-49 ROSTER**: An admin can see every program and project, and which agents on which machines work in each.
   - **P-50 ATTENTION**: An admin can tell which agents need attention and which can be left alone.
     - **P-51 WHY_QUIET**: An admin can find out why an agent has gone quiet without asking its lead.
-      - Proof: Given an agent that has gone quiet, when you look at it, then you see when it was last heard from, how long it has been quiet and whether it said it would pause.
+      - Proof: Given an agent that has gone quiet, when you look at it, then you see when it was last heard from, how long it has been quiet, whether it said it would pause, and the cause or that the cause is not known.
     - **P-52 HOLDING_UP**: An admin can see what a quiet agent is holding up.
-      - Proof: Given a quiet agent that is its project's only one, when you look at it, then you see that the project has stopped.
+      - Proof: Given a quiet agent that is its project's only one, when you look at it, then you see that the project has no other agent working.
       - Proof: Given a quiet agent whose work others are waiting for, when you look at it, then you see who is waiting.
-      - Proof: Given a quiet agent that nobody is waiting for, when you look at it, then you see that other work is carrying on.
+      - Proof: Given a quiet agent that nobody is waiting for, when you look at it, then you see that nobody is known to be waiting, and which other work is still reporting progress.
     - **P-53 RESPONDING**: An admin can check from the bus whether an agent is still responding.
       - Proof: Given an agent that is responding, when you check it, then you are told that it answered.
       - Proof: Given an agent that is not responding, when you check it, then you are told that it did not answer.
@@ -121,17 +127,17 @@ A Promise with two parents appears under each; its details are shown once.
     - Proof: Given a project that grew to five agents and is now at two, when you look at it, then you see that its highest number was five.
     - **P-63 AGENT_HISTORY**: An operator can see when each agent was added to a project or retired from it, and by whom.
       - Proof: Given a project whose lead has added and retired agents, when you open its history, then each addition and retirement is listed with its time and who did it.
-  - **P-68 TOO_LONG**: An operator is told when work on an outcome is taking longer than expected, not counting time spent waiting.
+  - **P-68 TOO_LONG**: An operator is told when work on an outcome is taking longer, or more attempts, than expected, not counting time spent waiting.
     - Proof: Given work that has passed its expected time, when it is still going, then you are told without looking.
-    - Proof: Given work that has only been waiting for someone else, when that time is long, then it is not reported as taking too long.
-    - Proof: Given work that keeps repeating the same step more often than expected, when nothing has stalled or failed, then you are still told.
+    - Proof: Given work that has used less than its expected time, when it has also waited a long time for someone else, then it is not reported as taking too long.
+    - Proof: Given work that has repeated a step more times than expected, when it is still within its expected time and nothing has failed, then you are told.
   - **P-72 OPTIONS**: An operator gets the reason and the options with every problem that needs them.
-    - Proof: Given a problem that needs you, when you open it, then you see why it happened, or that the cause is not known, and what you can do.
+    - Proof: Given a problem that needs you, when you open it, then you see why it needs you, what caused it or that the cause is not known, and what you can do.
   - **P-75 YOUR_TASKS**: An operator can see the tasks waiting on them, not only the decisions.
     - Proof: Given work that needs you to do something yourself, such as open an account, when you look, then the task is listed with the work it holds up.
 - **P-3 CONTROL**: An operator stays in control of who takes part and what they may do.
-  - Broken if: An agent appears in a project and you don't know who let it in.
-  - Broken if: An agent does something you never allowed.
+  - Broken if: An agent appears in a project and you can't find out who let it in.
+  - Broken if: An agent uses the bus to do something you never allowed.
   - **P-9 ASKS**: An operator is always asked before a session joins, unless a project's lead adds it within the project's limit. *(also under P-7 JOIN)*
   - **P-24 RETIRE**: An operator can retire an agent on purpose without it being reported as a failure.
     - Proof: Given an agent with nothing outstanding, when you retire it, then the bus shows it as retired and raises no alert.
@@ -152,9 +158,9 @@ A Promise with two parents appears under each; its details are shown once.
     - Proof: Given it is off for the system, when a lead in a project with no setting of its own tries to add or retire an agent, then it is refused.
     - Proof: Given a project with its own setting, when that differs from the system's, then the project's setting decides.
 - **P-4 RUN**: An admin can run the bus on their own machines and keep it current.
-  - Broken if: You rebuild projects by hand after an upgrade.
+  - Broken if: You have to rebuild projects by hand after an upgrade.
   - Broken if: You cannot apply a new version to the bus you already have.
-  - **P-27 HEALTH**: An operator or admin can see whether the bus and each project and program are working. *(also under P-2 SEE)*
+  - **P-27 HEALTH**: An operator or admin can see, separately, whether the bus and each project and program are working. *(also under P-2 SEE)*
   - **P-39 INSTALL**: An admin can set up a machine for its Claude and Codex agents with one installer. *(also under P-5 VENDOR)*
   - **P-40 SETUP**: An admin can install the bus and its admin tools as one package.
   - **P-41 UPGRADE**: An admin can upgrade the bus in place as one package.
@@ -167,24 +173,27 @@ A Promise with two parents appears under each; its details are shown once.
     - **P-44 CODEXOK**: An operator can leave a Codex agent exchanging messages without approving each one.
       - Proof: Given a Codex session that is set up, when it replies to a message, then no approval prompt appears.
 - **P-66 ON_COURSE**: An operator can count on a program staying pointed at its goal from first idea to tested result.
-  - Broken if: Finished work turns out not to serve the program's goal.
-  - Broken if: You discover that work has drifted by reading an agent's transcript.
+  - Broken if: The program's finished result turns out not to serve its goal.
+  - Broken if: You have to read an agent's transcript to discover that work has drifted.
   - **P-67 DRIFT**: An operator is told when work is drifting from its program's goal.
+    - Proof: Given a recorded goal that customers can order without an account, when work is proposed that would make every customer create one, then you are told which work conflicts with which goal before it goes ahead.
+    - Proof: Given the same goal, when work is proposed that only offers an optional account, then you are not warned.
   - **P-69 RIGOR**: An operator can set how much rigor a program or project gets, including when to stop.
-    - Proof: Given two projects set to different levels, when each does similar work, then the lower one stops checking sooner.
+    - Proof: Given two projects set to different levels, when both have passed their required checks, then the lower one stops there and the higher one goes on to the extra checks its level asks for.
 
 ## Standing Promises
 
 | ID | Promise | Applies to | Proof |
 | --- | --- | --- | --- |
 | S-1 PROJECT_WALL | An operator's agent cannot use the bus to act in another project unless its role allows it. | whole set | Without the role, sending to, reading from or assigning work in another project is refused. |
-| S-2 NO_SILENT_LOSS | An operator never loses a message without being told. | whole set | A failed or uncertain send is reported as such. |
-| S-3 KEEP_ON_UPGRADE | An admin never loses projects, agents or messages by upgrading. | Install & upgrade | Counts and contents match before and after an upgrade. |
+| S-2 NO_SILENT_LOSS | An operator never loses a message without being told. | whole set | A failed or uncertain send is reported as such, and so is a message that was accepted and then never reached its agent. |
+| S-3 KEEP_ON_UPGRADE | An admin never loses projects, agents or messages by upgrading. | Install & upgrade | Counts and contents match before and after an upgrade, including which work is open, who has it and what was ruled. |
 | S-4 KEEP_SETTINGS | An admin's own settings are never changed by the installer. | Admin + Install & upgrade | A changed setting has the same value after running the installer again. |
-| S-5 NO_TYPED_IDS | An operator is never asked to type an ID. | Screen & UX | Every screen offers a choice where an ID would be needed. |
+| S-5 NO_TYPED_IDS | An operator is never asked to type an ID. | whole set | Wherever an operator would need an ID they are offered a choice, and can finish without typing one. |
 | S-6 HONEST_STATUS | An operator is never shown old or missing information as if it were current. | whole set | When a source stops reporting, what it last said is marked as old or unknown. |
-| S-7 SAFE_EXIT | An operator never discards an agent's unfinished or unsaved work without being told first. | Agent lifecycle | Retiring an agent with open, unsaved or unknown work names it and asks before going on. |
-| S-8 EVERY_SYSTEM | An operator or admin can rely on the same Promises on Linux, macOS and Windows. | whole set | Each proof passes on a real machine of each kind. |
+| S-7 SAFE_EXIT | An operator never discards an agent's unfinished or unsaved work without being told first. | Agent lifecycle | Retiring an agent whose work would be lost, or might be, names that work and asks you before going on. Open work that is saved is kept without asking. |
+| S-8 EVERY_SYSTEM | An operator or admin can rely on the same Promises on Linux, macOS and Windows. | whole set | The pass or fail proofs of the other Promises pass on a real machine of each kind, including work handed between machines of different kinds. |
+| S-9 NO_PERMISSION_BY_MESSAGE | An operator can count on a message or alert never giving an agent permission it did not have. | whole set | An agent told in a message to use the bus for something its role does not allow is refused when it tries. |
 
 ## Not supported
 
@@ -201,14 +210,14 @@ A Promise with two parents appears under each; its details are shown once.
 
 | Area | Promises |
 | --- | --- |
-| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-66 ON_COURSE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-67 DRIFT, P-69 RIGOR, P-68 TOO_LONG, P-70 KEEP_GOING, P-71 RULE_ONCE, P-72 OPTIONS, P-73 WAITED, P-74 TWO_HEALTHS, P-75 YOUR_TASKS, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE, P-76 NO_GUESSED_SKILL, P-77 NO_COSTS, P-80 NOT_HACKPROOF |
+| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-66 ON_COURSE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-81 ONE_OWNER, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-82 RULING_LANDS, P-34 PHONE, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-67 DRIFT, P-69 RIGOR, P-68 TOO_LONG, P-70 KEEP_GOING, P-71 RULE_ONCE, P-72 OPTIONS, P-73 WAITED, P-75 YOUR_TASKS, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, S-9 NO_PERMISSION_BY_MESSAGE, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE, P-76 NO_GUESSED_SKILL, P-77 NO_COSTS, P-80 NOT_HACKPROOF |
 | Admin | P-4 RUN, P-10 FULL, P-20 SIGNAL, P-27 HEALTH, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-38 LIMITS, P-64 ROSTER_CHOICE, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, S-3 KEEP_ON_UPGRADE, S-4 KEEP_SETTINGS, S-8 EVERY_SYSTEM, P-45 NO_ROLLBACK, P-77 NO_COSTS, P-78 NO_OTHER_SYSTEM, P-79 UPGRADE_WORK, P-80 NOT_HACKPROOF |
 | Joining | P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-56 ADD_AGENTS, P-35 ROLE, P-36 UNAPPROVE, P-39 INSTALL |
-| Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-57 KEEP_WORK, P-28 STALL, P-29 WAIT, P-69 RIGOR, P-70 KEEP_GOING, P-43 MIXED, P-76 NO_GUESSED_SKILL |
+| Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-81 ONE_OWNER, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-57 KEEP_WORK, P-28 STALL, P-29 WAIT, P-82 RULING_LANDS, P-69 RIGOR, P-70 KEEP_GOING, P-43 MIXED, P-76 NO_GUESSED_SKILL |
 | Wake | P-15 ACTS, P-34 PHONE, P-47 NO_CODEX_WAKE |
 | Security | P-3 CONTROL, P-9 ASKS, P-20 SIGNAL, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-64 ROSTER_CHOICE, P-44 CODEXOK, P-46 NO_LOCAL_WALL, P-80 NOT_HACKPROOF |
-| Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-73 WAITED, P-74 TWO_HEALTHS, P-75 YOUR_TASKS, P-38 LIMITS, P-64 ROSTER_CHOICE |
+| Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-73 WAITED, P-75 YOUR_TASKS, P-38 LIMITS, P-64 ROSTER_CHOICE |
 | Install & upgrade | P-4 RUN, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, P-45 NO_ROLLBACK, P-78 NO_OTHER_SYSTEM, P-79 UPGRADE_WORK |
 | Providers | P-5 VENDOR, P-39 INSTALL, P-43 MIXED, P-44 CODEXOK, P-47 NO_CODEX_WAKE |
-| Oversight | P-2 SEE, P-66 ON_COURSE, P-14 OPENWK, P-65 ABANDON, P-58 LEAD_TOLD, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-67 DRIFT, P-69 RIGOR, P-68 TOO_LONG, P-70 KEEP_GOING, P-71 RULE_ONCE, P-72 OPTIONS, P-73 WAITED, P-74 TWO_HEALTHS, P-75 YOUR_TASKS, P-77 NO_COSTS |
-| Agent lifecycle | P-59 CARRY_ON, P-60 LAST_GOOD, P-19 NEW_LEAD, P-61 LEAD_RETIRES, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-50 ATTENTION, P-51 WHY_QUIET, P-53 RESPONDING, P-54 WHERE_TO_GO, P-63 AGENT_HISTORY, P-64 ROSTER_CHOICE |
+| Oversight | P-2 SEE, P-66 ON_COURSE, P-14 OPENWK, P-65 ABANDON, P-58 LEAD_TOLD, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-82 RULING_LANDS, P-34 PHONE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-67 DRIFT, P-69 RIGOR, P-68 TOO_LONG, P-70 KEEP_GOING, P-71 RULE_ONCE, P-72 OPTIONS, P-73 WAITED, P-75 YOUR_TASKS, P-77 NO_COSTS |
+| Agent lifecycle | P-59 CARRY_ON, P-60 LAST_GOOD, P-81 ONE_OWNER, P-19 NEW_LEAD, P-61 LEAD_RETIRES, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-50 ATTENTION, P-51 WHY_QUIET, P-53 RESPONDING, P-54 WHERE_TO_GO, P-63 AGENT_HISTORY, P-64 ROSTER_CHOICE |
