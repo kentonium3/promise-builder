@@ -1,6 +1,7 @@
 # Worked example for the Promise standard, draft 0.11. Planned. Last approved on 2026-12-30 as the current draft.
 # This file is the source. agent-bus.md is a readable copy made from it.
 # P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30. Their IDs are not used again.
+# P-66 to P-80 were proposed on 2026-12-31 and await approval.
 # It says nothing about what works today: a Promise carries no status (R-8).
 for: agent-bus
 version: "1.0"         # working assumption, not decided
@@ -60,6 +61,16 @@ promises:
     statement: An operator is not locked to one AI vendor.
     broken_if:
       - Changing an agent's vendor means setting the project up again.
+  - id: P-66
+    name: ON_COURSE
+    rev: 1
+    type: promise
+    roles: [Operator]
+    topics: [Oversight]
+    statement: An operator can count on a program staying pointed at its goal from first idea to tested result.
+    broken_if:
+      - Finished work turns out not to serve the program's goal.
+      - You discover that work has drifted by reading an agent's transcript.
 
   # Starting and joining
   - id: P-6
@@ -497,6 +508,101 @@ promises:
     proof:
       - Given a project whose lead has added and retired agents, when you open its history, then each addition and retirement is listed with its time and who did it.
 
+  # Keeping a program on course
+  - id: P-67
+    name: DRIFT
+    rev: 1
+    type: promise
+    parents: [P-66]
+    roles: [Operator]
+    topics: [Oversight]
+    statement: An operator is told when work is drifting from its program's goal.
+  - id: P-69
+    name: RIGOR
+    rev: 1
+    type: promise
+    parents: [P-66]
+    roles: [Operator]
+    topics: [Oversight, Messaging & work]
+    statement: An operator can set how much rigor a program or project gets, including when to stop.
+    proof:
+      - Given two projects set to different levels, when each does similar work, then the lower one stops checking sooner.
+  - id: P-68
+    name: TOO_LONG
+    rev: 1
+    type: promise
+    parents: [P-2]
+    roles: [Operator]
+    topics: [Oversight]
+    statement: An operator is told when work on an outcome is taking longer than expected, not counting time spent waiting.
+    proof:
+      - Given work that has passed its expected time, when it is still going, then you are told without looking.
+      - Given work that has only been waiting for someone else, when that time is long, then it is not reported as taking too long.
+      - Given work that keeps repeating the same step more often than expected, when nothing has stalled or failed, then you are still told.
+  - id: P-70
+    name: KEEP_GOING
+    rev: 1
+    type: promise
+    parents: [P-1]
+    roles: [Operator]
+    topics: [Messaging & work, Oversight]
+    statement: An operator can count on work that doesn't need them carrying on while they are away or a decision is pending.
+    proof:
+      - Given a project waiting for your decision, when other work does not depend on it, then that work carries on.
+      - Given you are away, when an agent finishes a piece of work and more is ready that does not need you, then the next piece is started.
+  - id: P-71
+    name: RULE_ONCE
+    rev: 1
+    type: promise
+    parents: [P-32]
+    roles: [Operator]
+    topics: [Oversight]
+    statement: An operator can turn a repeated ruling into a rule and not be asked again.
+    proof:
+      - Given a ruling you have made a rule for a program, when the same question comes up in one of its projects, then the rule is followed and you are not asked.
+      - Given a question the rule does not cover, when it comes up, then you are asked.
+  - id: P-72
+    name: OPTIONS
+    rev: 1
+    type: promise
+    parents: [P-2]
+    roles: [Operator]
+    topics: [Oversight]
+    statement: An operator gets the reason and the options with every problem that needs them.
+    proof:
+      - Given a problem that needs you, when you open it, then you see why it happened, or that the cause is not known, and what you can do.
+  - id: P-73
+    name: WAITED
+    rev: 1
+    type: promise
+    parents: [P-32]
+    roles: [Operator]
+    topics: [Oversight, Screen & UX]
+    statement: An operator can see how often, and for how long, work has waited on them.
+    proof:
+      - Given work that waited on you twice and has since moved on, when you look at its history, then both waits are listed with how long each lasted.
+  - id: P-74
+    name: TWO_HEALTHS
+    rev: 1
+    type: promise
+    parents: [P-27]
+    roles: [Operator]
+    topics: [Oversight, Screen & UX]
+    statement: An operator can see program health separately from system health.
+    proof:
+      - Given a fault in the system that is not holding up any work, when you look, then the system shows the fault and the program still shows as healthy.
+      - Given a working system and a program that has stopped, when you look, then the system shows as healthy and the program does not.
+  - id: P-75
+    name: YOUR_TASKS
+    rev: 1
+    type: promise
+    parents: [P-2]
+    roles: [Operator]
+    topics: [Oversight, Screen & UX]
+    statement: An operator can see the tasks waiting on them, not only the decisions.
+    proof:
+      - Given work that needs you to do something yourself, such as open an account, when you look, then the task is listed with the work it holds up.
+
   # Control
   - id: P-35
     name: ROLE
@@ -690,3 +796,38 @@ promises:
     roles: [Operator]
     topics: [Wake, Providers]
     statement: An operator cannot wake an idle Codex agent with a message; it has to check for messages itself.
+  - id: P-76
+    name: NO_GUESSED_SKILL
+    rev: 1
+    type: not-supported
+    roles: [Operator]
+    topics: [Messaging & work]
+    statement: An operator cannot expect the bus to know their technical or domain expertise without being told.
+  - id: P-77
+    name: NO_COSTS
+    rev: 1
+    type: not-supported
+    roles: [Operator, Admin]
+    topics: [Oversight]
+    statement: An operator or admin cannot rely on the bus for accurate cost or token accounting.
+  - id: P-78
+    name: NO_OTHER_SYSTEM
+    rev: 1
+    type: not-supported
+    roles: [Admin]
+    topics: [Install & upgrade]
+    statement: An admin cannot count on the bus working on any system other than Linux, macOS or Windows.
+  - id: P-79
+    name: UPGRADE_WORK
+    rev: 1
+    type: not-supported
+    roles: [Admin]
+    topics: [Install & upgrade]
+    statement: An admin cannot count on every upgrade working without changes on their side.
+  - id: P-80
+    name: NOT_HACKPROOF
+    rev: 1
+    type: not-supported
+    roles: [Operator, Admin]
+    topics: [Security]
+    statement: An operator or admin cannot count on the bus withstanding every attack.

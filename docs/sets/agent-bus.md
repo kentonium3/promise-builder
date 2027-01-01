@@ -3,11 +3,13 @@
 Planned. Last approved on 2026-12-30 as the current draft. It does not say what works today.
 Readable copy of `agent-bus.yaml`. Edit that file, not this one.
 
-59 Promises in four tiers, 8 Standing Promises, 3 not supported.
+69 Promises in four tiers, 8 Standing Promises, 8 not supported.
 
 Version 1.0 is a working assumption, not decided.
 
 P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30. Their IDs are not used again.
+
+P-66 to P-80 were proposed on 2026-12-31 and await approval.
 
 P-17 PROJECT_LEAD and P-18 PROGRAM_LEAD are defined in [lead-roles.md](../lead-roles.md).
 
@@ -73,6 +75,9 @@ A Promise with two parents appears under each; its details are shown once.
     - **P-25 NEEDED**: An operator can see whether an agent is still needed, and why. *(also under P-24 RETIRE)*
       - Proof: Given an idle agent that still holds work or a role others depend on, when you look at it, then the screen names it.
       - Proof: Given an idle agent that holds neither, when you look at it, then the screen says nothing depends on it.
+  - **P-70 KEEP_GOING**: An operator can count on work that doesn't need them carrying on while they are away or a decision is pending.
+    - Proof: Given a project waiting for your decision, when other work does not depend on it, then that work carries on.
+    - Proof: Given you are away, when an agent finishes a piece of work and more is ready that does not need you, then the next piece is started.
 - **P-2 SEE**: An operator can see from one place where the work stands and what needs their decision.
   - Broken if: You learn that work stalled by opening a terminal.
   - Broken if: You learn that an agent stalled by reading its lead's session.
@@ -80,6 +85,9 @@ A Promise with two parents appears under each; its details are shown once.
   - **P-14 OPENWK**: An operator never sees work as finished until the agent reports how it ended. *(also under P-13 ASSIGN)*
   - **P-26 PRESENT**: An operator can see which agents are present and what each is doing. *(also under P-1 DIRECT)*
   - **P-27 HEALTH**: An operator or admin can see whether the bus and each project and program are working. *(also under P-4 RUN)*
+    - **P-74 TWO_HEALTHS**: An operator can see program health separately from system health.
+      - Proof: Given a fault in the system that is not holding up any work, when you look, then the system shows the fault and the program still shows as healthy.
+      - Proof: Given a working system and a program that has stopped, when you look, then the system shows as healthy and the program does not.
   - **P-28 STALL**: An operator sees a stalled or blocked piece of work against the Promise it delays.
     - **P-29 WAIT**: An operator can tell an agent that is waiting for something from one that has gone quiet.
       - Proof: Given an agent that has said what it is waiting for, when you look at its work, then it shows as waiting and names the cause.
@@ -89,6 +97,11 @@ A Promise with two parents appears under each; its details are shown once.
   - **P-32 DECIDE**: An operator can rule on everything waiting for their decision from one list.
     - **P-33 RULING**: An operator can find any past ruling, with its reason and what came of it.
       - Proof: Given a ruling made last month, when you search for its subject, then you find the ruling, its reason and what was done because of it.
+    - **P-71 RULE_ONCE**: An operator can turn a repeated ruling into a rule and not be asked again.
+      - Proof: Given a ruling you have made a rule for a program, when the same question comes up in one of its projects, then the rule is followed and you are not asked.
+      - Proof: Given a question the rule does not cover, when it comes up, then you are asked.
+    - **P-73 WAITED**: An operator can see how often, and for how long, work has waited on them.
+      - Proof: Given work that waited on you twice and has since moved on, when you look at its history, then both waits are listed with how long each lasted.
   - **P-34 PHONE**: An operator gets a decision that needs them on their phone.
   - **P-49 ROSTER**: An admin can see every program and project, and which agents on which machines work in each.
   - **P-50 ATTENTION**: An admin can tell which agents need attention and which can be left alone.
@@ -110,6 +123,14 @@ A Promise with two parents appears under each; its details are shown once.
     - Proof: Given a project that grew to five agents and is now at two, when you look at it, then you see that its highest number was five.
     - **P-63 AGENT_HISTORY**: An operator can see when each agent was added to a project or retired from it, and by whom.
       - Proof: Given a project whose lead has added and retired agents, when you open its history, then each addition and retirement is listed with its time and who did it.
+  - **P-68 TOO_LONG**: An operator is told when work on an outcome is taking longer than expected, not counting time spent waiting.
+    - Proof: Given work that has passed its expected time, when it is still going, then you are told without looking.
+    - Proof: Given work that has only been waiting for someone else, when that time is long, then it is not reported as taking too long.
+    - Proof: Given work that keeps repeating the same step more often than expected, when nothing has stalled or failed, then you are still told.
+  - **P-72 OPTIONS**: An operator gets the reason and the options with every problem that needs them.
+    - Proof: Given a problem that needs you, when you open it, then you see why it happened, or that the cause is not known, and what you can do.
+  - **P-75 YOUR_TASKS**: An operator can see the tasks waiting on them, not only the decisions.
+    - Proof: Given work that needs you to do something yourself, such as open an account, when you look, then the task is listed with the work it holds up.
 - **P-3 CONTROL**: An operator stays in control of who takes part and what they may do.
   - Broken if: An agent appears in a project and you don't know who let it in.
   - Broken if: An agent does something you never allowed.
@@ -147,6 +168,12 @@ A Promise with two parents appears under each; its details are shown once.
   - **P-43 MIXED**: An operator can have Claude and Codex agents work in the same project.
     - **P-44 CODEXOK**: An operator can leave a Codex agent exchanging messages without approving each one.
       - Proof: Given a Codex session that is set up, when it replies to a message, then no approval prompt appears.
+- **P-66 ON_COURSE**: An operator can count on a program staying pointed at its goal from first idea to tested result.
+  - Broken if: Finished work turns out not to serve the program's goal.
+  - Broken if: You discover that work has drifted by reading an agent's transcript.
+  - **P-67 DRIFT**: An operator is told when work is drifting from its program's goal.
+  - **P-69 RIGOR**: An operator can set how much rigor a program or project gets, including when to stop.
+    - Proof: Given two projects set to different levels, when each does similar work, then the lower one stops checking sooner.
 
 ## Standing Promises
 
@@ -166,19 +193,24 @@ A Promise with two parents appears under each; its details are shown once.
 - **P-45 NO_ROLLBACK**: An admin cannot count on going back to an earlier version after an upgrade; recovery is by fixing forward.
 - **P-46 NO_LOCAL_WALL**: An operator cannot rely on the bus to keep agents under one account out of each other's local files.
 - **P-47 NO_CODEX_WAKE**: An operator cannot wake an idle Codex agent with a message; it has to check for messages itself.
+- **P-76 NO_GUESSED_SKILL**: An operator cannot expect the bus to know their technical or domain expertise without being told.
+- **P-77 NO_COSTS**: An operator or admin cannot rely on the bus for accurate cost or token accounting.
+- **P-78 NO_OTHER_SYSTEM**: An admin cannot count on the bus working on any system other than Linux, macOS or Windows.
+- **P-79 UPGRADE_WORK**: An admin cannot count on every upgrade working without changes on their side.
+- **P-80 NOT_HACKPROOF**: An operator or admin cannot count on the bus withstanding every attack.
 
 ## By area
 
 | Area | Promises |
 | --- | --- |
-| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE |
-| Admin | P-4 RUN, P-10 FULL, P-20 SIGNAL, P-27 HEALTH, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-38 LIMITS, P-64 ROSTER_CHOICE, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, S-3 KEEP_ON_UPGRADE, S-4 KEEP_SETTINGS, S-8 EVERY_SYSTEM, P-45 NO_ROLLBACK |
+| Operator | P-1 DIRECT, P-2 SEE, P-3 CONTROL, P-5 VENDOR, P-66 ON_COURSE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-67 DRIFT, P-69 RIGOR, P-68 TOO_LONG, P-70 KEEP_GOING, P-71 RULE_ONCE, P-72 OPTIONS, P-73 WAITED, P-74 TWO_HEALTHS, P-75 YOUR_TASKS, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-43 MIXED, P-44 CODEXOK, S-1 PROJECT_WALL, S-2 NO_SILENT_LOSS, S-5 NO_TYPED_IDS, S-6 HONEST_STATUS, S-7 SAFE_EXIT, S-8 EVERY_SYSTEM, P-46 NO_LOCAL_WALL, P-47 NO_CODEX_WAKE, P-76 NO_GUESSED_SKILL, P-77 NO_COSTS, P-80 NOT_HACKPROOF |
+| Admin | P-4 RUN, P-10 FULL, P-20 SIGNAL, P-27 HEALTH, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-38 LIMITS, P-64 ROSTER_CHOICE, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, S-3 KEEP_ON_UPGRADE, S-4 KEEP_SETTINGS, S-8 EVERY_SYSTEM, P-45 NO_ROLLBACK, P-77 NO_COSTS, P-78 NO_OTHER_SYSTEM, P-79 UPGRADE_WORK, P-80 NOT_HACKPROOF |
 | Joining | P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-12 CONTEXT, P-56 ADD_AGENTS, P-35 ROLE, P-36 UNAPPROVE, P-39 INSTALL |
-| Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-57 KEEP_WORK, P-28 STALL, P-29 WAIT, P-43 MIXED |
+| Messaging & work | P-1 DIRECT, P-13 ASSIGN, P-14 OPENWK, P-15 ACTS, P-59 CARRY_ON, P-60 LAST_GOOD, P-65 ABANDON, P-17 PROJECT_LEAD, P-18 PROGRAM_LEAD, P-19 NEW_LEAD, P-20 SIGNAL, P-56 ADD_AGENTS, P-61 LEAD_RETIRES, P-58 LEAD_TOLD, P-21 BACK, P-57 KEEP_WORK, P-28 STALL, P-29 WAIT, P-69 RIGOR, P-70 KEEP_GOING, P-43 MIXED, P-76 NO_GUESSED_SKILL |
 | Wake | P-15 ACTS, P-34 PHONE, P-47 NO_CODEX_WAKE |
-| Security | P-3 CONTROL, P-9 ASKS, P-20 SIGNAL, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-64 ROSTER_CHOICE, P-44 CODEXOK, P-46 NO_LOCAL_WALL |
-| Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-38 LIMITS, P-64 ROSTER_CHOICE |
-| Install & upgrade | P-4 RUN, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, P-45 NO_ROLLBACK |
+| Security | P-3 CONTROL, P-9 ASKS, P-20 SIGNAL, P-35 ROLE, P-36 UNAPPROVE, P-37 RULES, P-64 ROSTER_CHOICE, P-44 CODEXOK, P-46 NO_LOCAL_WALL, P-80 NOT_HACKPROOF |
+| Screen & UX | P-2 SEE, P-6 START, P-7 JOIN, P-9 ASKS, P-10 FULL, P-11 FIX, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-32 DECIDE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-73 WAITED, P-74 TWO_HEALTHS, P-75 YOUR_TASKS, P-38 LIMITS, P-64 ROSTER_CHOICE |
+| Install & upgrade | P-4 RUN, P-39 INSTALL, P-40 SETUP, P-41 UPGRADE, P-42 FAILED_UPGRADE, P-45 NO_ROLLBACK, P-78 NO_OTHER_SYSTEM, P-79 UPGRADE_WORK |
 | Providers | P-5 VENDOR, P-39 INSTALL, P-43 MIXED, P-44 CODEXOK, P-47 NO_CODEX_WAKE |
-| Oversight | P-2 SEE, P-14 OPENWK, P-65 ABANDON, P-58 LEAD_TOLD, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY |
+| Oversight | P-2 SEE, P-66 ON_COURSE, P-14 OPENWK, P-65 ABANDON, P-58 LEAD_TOLD, P-24 RETIRE, P-48 LEFTOVER, P-25 NEEDED, P-26 PRESENT, P-27 HEALTH, P-28 STALL, P-29 WAIT, P-30 PROVEN, P-31 NEXT, P-32 DECIDE, P-33 RULING, P-34 PHONE, P-49 ROSTER, P-50 ATTENTION, P-51 WHY_QUIET, P-52 HOLDING_UP, P-53 RESPONDING, P-54 WHERE_TO_GO, P-55 MOVING, P-62 HIGH_WATER, P-63 AGENT_HISTORY, P-67 DRIFT, P-69 RIGOR, P-68 TOO_LONG, P-70 KEEP_GOING, P-71 RULE_ONCE, P-72 OPTIONS, P-73 WAITED, P-74 TWO_HEALTHS, P-75 YOUR_TASKS, P-77 NO_COSTS |
 | Agent lifecycle | P-59 CARRY_ON, P-60 LAST_GOOD, P-19 NEW_LEAD, P-61 LEAD_RETIRES, P-21 BACK, P-23 AUTOSTART, P-24 RETIRE, P-48 LEFTOVER, P-57 KEEP_WORK, P-25 NEEDED, P-50 ATTENTION, P-51 WHY_QUIET, P-53 RESPONDING, P-54 WHERE_TO_GO, P-63 AGENT_HISTORY, P-64 ROSTER_CHOICE |
