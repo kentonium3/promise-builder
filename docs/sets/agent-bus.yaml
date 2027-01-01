@@ -3,8 +3,9 @@
 # P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30, and P-74 into P-27 on 2026-12-31. Their IDs are not used again.
 # It says nothing about what works today: a Promise carries no status (R-8).
 for: agent-bus
-version: "1.0"         # working assumption, not decided
-state: planned         # first set, so it follows nothing
+version: "after 1.0"   # everything wanted after 1.0; not yet split into releases
+state: planned
+follows: {for: agent-bus, version: "1.0"}
 areas:
   roles: [Operator, Admin]
   topics: [Joining, Messaging & work, Wake, Security, Screen & UX, Install & upgrade, Providers, Oversight, Agent lifecycle]
