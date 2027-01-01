@@ -117,10 +117,11 @@ It covers five Promises in the agent-bus version 1.0 set ([agent-bus-1.0](../set
 
 ### Saving along the way
 
-**T-14. Checkpoints limit what can be lost** (supports P-59 and P-60)
-- **Start:** an agent works on an item with three clear steps, under the project's instructions.
-- **Do:** switch its machine off for good partway through step three.
-- **Pass:** the results of steps one and two can be fetched from another machine. At most, step three is lost.
+**T-14. Checkpoints limit what can be lost** (supports P-60 and P-85)
+- **Start:** an agent works on an item with three clear steps, under the project's instructions. It saves its work on its own machine after each useful step.
+- **Do:** stop the agent unexpectedly partway through step three. The machine and its files survive.
+- **Pass:** the results of steps one and two are still on the machine. The next agent there finds them and continues from them. At most, step three is lost.
+- **Limit:** work that was never pushed is lost if the machine or its disk is lost (P-86).
 
 ## 5. Where each trial runs
 
@@ -134,12 +135,12 @@ It covers five Promises in the agent-bus version 1.0 set ([agent-bus-1.0](../set
 
 | Check in the set | Trials |
 | --- | --- |
-| P-59: carry on after the first machine is gone | T-1, T-2, T-5, T-14 |
+| P-59: carry on after the first machine is gone | T-1, T-2, T-5 |
 | P-60: continue from the last good state, later work unknown | T-1, T-2, T-3, T-14 |
 | P-60: told when there is no good state | T-4 |
 | P-81: the first agent returns | T-6, T-7, T-13 |
 | P-81: an assignment sent again | T-8 |
-| P-85: found before cleanup, marked unchecked, can be given on | T-9, T-12, T-13 |
+| P-85: found before cleanup, marked unchecked, can be given on | T-9, T-12, T-13, T-14 |
 | P-85: told what was not rescued | T-10 |
 | P-85: not pushed before review | T-11 |
 | P-86: not supported, and never shown as recovered | T-1 |
