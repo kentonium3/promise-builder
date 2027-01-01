@@ -1,6 +1,6 @@
 # What a project lead and a program lead do
 
-Approved on 2026-12-29, last changed on 2026-12-30. It defines the roles in P-17 and P-18 of the agent-bus Promise sets, for [version 1.0](sets/agent-bus-1.0.md) and [after 1.0](sets/agent-bus.md).
+Approved on 2026-12-29, last changed on 2027-01-01. It defines the roles in P-17 and P-18 of the agent-bus Promise sets, for [version 1.0](sets/agent-bus-1.0.md) and [after 1.0](sets/agent-bus.md).
 
 ## Both
 - Decide what the written record and earlier rulings already settle, and note the basis.
@@ -19,7 +19,7 @@ Answers to the operator for one project's work and result.
 - Is the point where workers' questions for the operator arrive.
 - Reports what was delivered, what is unproven and what is left.
 - May ask the program lead for help.
-- Where the project allows it, may add agent sessions when the work needs them, up to the project's limit. The limit is the approval, so each one does not need a separate yes (P-9).
+- Where the project allows it, may add agent sessions when the work needs them, up to the project's limit. The limit is the approval, so each one does not need a separate yes (P-9). With no limit set, the lead cannot add any.
 - Where the project allows it, may retire the project's agents when the work no longer needs them. Each addition and
   retirement is recorded in the project's history.
 
