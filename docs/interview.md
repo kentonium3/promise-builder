@@ -36,7 +36,7 @@ one says what the person meant.
 
 ## What the second trial showed
 
-- A non-product outcome worked with the same questions.
+- A non-product outcome worked with much the same questions as the first trial.
 - The top-tier Promise came last. Question 7 then asked only what not to promise, and the person
   answered first with what someone should be able to count on. That is now a question of its own.
 - "What happened" gave four different causes of delay in one answer, none of them a failed agent.
@@ -49,6 +49,8 @@ one says what the person meant.
 - Asking two things in one question lost half the answer again.
 - Seven questions and one follow-up produced ten Promises and five not supported. The person confirmed
   them as drafted. Six of the ten had no match in the existing set, and four were partly covered.
+- An independent review later folded one of the ten into an existing Promise that already said it. Apply the
+  three tests in section 2.1 of the standard before proposing each Promise.
 
 ## Not tried yet
 

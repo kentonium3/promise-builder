@@ -1,14 +1,14 @@
 ---
 doc_type: rfc
 status: draft
-version: 0.11.0
+version: 0.12.0
 created: 2026-12-29
 ---
 
-# The Promise standard (draft 0.11)
+# The Promise standard (draft 0.12)
 
-**Status:** approved on 2026-12-30 as the current draft. It adds section 2.1, R-20 and a limit on proof to
-draft 0.10. Items marked **[proposed]** are the draft's own suggestion and have not
+**Status:** proposed on 2026-12-31, not yet approved. Draft 0.11 was approved on 2026-12-30. This draft settles
+when a name change or a recorded result needs a new revision, and corrects two examples. Items marked **[proposed]** are the draft's own suggestion and have not
 been ruled on.
 
 ## 1. What this is for
@@ -67,7 +67,7 @@ The second and third tests compare a Promise with its parents, so they apply onl
 | Level | Says | Example |
 | --- | --- | --- |
 | Promise | What a person can count on | "An operator can have interrupted work continue from its last known good state." |
-| Proof | A case that shows it holding or failing | An agent vanishes. The next one is told the last recorded state. |
+| Proof | A case that shows it holding or failing | An agent vanishes. The next one continues from the last recorded state. |
 | Specification | Exact behavior, limits and edge cases | What counts as a recorded state, and who may write one |
 | Design | How it is built | Which record holds it |
 
@@ -116,8 +116,8 @@ Children that hold do not prove that their parent holds. A parent is judged on i
 
 ### 3.5 Proof
 
-- A **top-tier** Promise uses "broken if you see" statements: "You copy text from one agent's window
-  into another's." One sighting shows the Promise is broken. No sightings does not show that it
+- A **top-tier** Promise uses "broken if you see" statements: "You have to copy text from one agent's
+  window into another's." One sighting shows the Promise is broken. No sightings does not show that it
   holds.
 - For **any other** Promise, proof is optional. Where given, it is a check that can pass or fail, for
   example Given / When / Then.
@@ -139,7 +139,7 @@ A later set starts from the last one. The two sets are compared directly, whatev
 
 | Result | Meaning |
 | --- | --- |
-| Carried | Same Promise, unchanged |
+| Carried | Same Promise, unchanged except perhaps its name |
 | Reworded | Same meaning, new words |
 | Changed | Same Promise, different meaning, scope or proof |
 | Added | Not in the last set |
@@ -157,9 +157,9 @@ false is broken. It is not edited or removed.
   different Promise. References MUST use the ID, never the name.
 - **R-2.** A Promise SHOULD have a name: a short label for people. Names need not be unique. A name MAY
   change without a new revision, except in a committed set, which keeps the names it was committed with.
-- **R-3.** A Promise MUST have a revision number. A revision listed in a committed set MUST NOT
-  change, and MUST stay readable. Any later edit MUST use a new revision number. Drafting edits
-  before that need no history.
+- **R-3.** A Promise MUST have a revision number. A revision listed in a committed set, or named
+  by a recorded result, MUST NOT change, and MUST stay readable. Any later edit MUST use a new revision
+  number, except a change to the name alone (R-2). Drafting edits before that need no history.
 - **R-4.** Where a set lists a different revision of a Promise than the set it follows, it MUST say
   whether the Promise is reworded or changed between those two sets.
 - **R-5.** A Promise MUST have one statement, a type, and at least one role.
@@ -216,19 +216,19 @@ Not normative. The field names are not settled.
   "version": "1.6",
   "state": "planned",
   "follows": { "for": "example-bus", "version": "1.5" },
-  "areas": { "roles": ["Operator", "Admin"], "topics": ["Joining", "Install & upgrade", "Screen & UX"] },
+  "areas": { "roles": ["Operator", "Admin"], "topics": ["Joining", "Install & upgrade"] },
   "promises": [
     { "id": "P-1", "name": "Run the bus", "rev": 1, "type": "promise", "roles": ["Admin"], "topics": ["Install & upgrade"],
       "statement": "An admin can run the bus on their own machines and keep it current.",
-      "broken_if": ["You rebuild projects by hand after an upgrade."] },
+      "broken_if": ["You have to rebuild projects by hand after an upgrade."] },
     { "id": "P-2", "name": "Install", "rev": 2, "change": "reworded", "type": "promise", "parents": ["P-1"],
       "roles": ["Admin"], "topics": ["Install & upgrade", "Joining"],
       "statement": "An admin can set up a machine for its agents with one installer.",
       "proof": ["Given a new machine, when the installer finishes, then an agent on it can join a project."] },
     { "id": "S-1", "name": "No typed IDs", "rev": 1, "type": "standing", "roles": ["Operator"],
-      "applies_to": ["Screen & UX"],
+      "applies_to": "whole set",
       "statement": "An operator is never asked to type an ID.",
-      "proof": ["Every screen offers a choice where an ID would be needed."] },
+      "proof": ["Wherever an operator would need an ID they are offered a choice, and can finish without typing one."] },
     { "id": "P-3", "name": "No rollback", "rev": 1, "type": "not-supported", "roles": ["Admin"], "topics": ["Install & upgrade"],
       "statement": "An admin cannot reverse an upgrade; recovery is by fixing forward." }
   ],
