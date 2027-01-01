@@ -1,5 +1,5 @@
-# The agent-bus Promise set for version 1.0, written to the Promise standard, draft 0.12. Planned.
-# The scope was approved on 2027-01-01. This file is a draft of it and has not been reviewed.
+# The agent-bus Promise set for version 1.0, written to the Promise standard, draft 0.13. Planned.
+# Approved on 2027-01-01. It can still change until it is committed.
 # This file is the source. agent-bus-1.0.md is a readable copy made from it.
 # It says nothing about what works today: a Promise carries no status (R-8).
 for: agent-bus

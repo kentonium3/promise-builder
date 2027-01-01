@@ -1,15 +1,15 @@
 ---
 doc_type: rfc
 status: draft
-version: 0.12.0
+version: 0.13.0
 created: 2026-12-29
 ---
 
-# The Promise standard (draft 0.12)
+# The Promise standard (draft 0.13)
 
-**Status:** approved on 2026-12-31 as the current draft. It follows draft 0.11, approved on 2026-12-30, and settles
-when a name change or a recorded result needs a new revision, and corrects two examples. Items marked **[proposed]** are the draft's own suggestion and have not
-been ruled on.
+**Status:** approved on 2027-01-01 as the current draft. It follows draft 0.12, approved on 2026-12-31, and settles
+that where a Promise sits in the tree belongs to the set, not to the Promise. Items marked **[proposed]** are the
+draft's own suggestion and have not been ruled on.
 
 ## 1. What this is for
 
@@ -139,7 +139,7 @@ A later set starts from the last one. The two sets are compared directly, whatev
 
 | Result | Meaning |
 | --- | --- |
-| Carried | Same Promise, unchanged except perhaps its name |
+| Carried | Same Promise, unchanged except perhaps its name or its parents |
 | Reworded | Same meaning, new words |
 | Changed | Same Promise, different meaning, scope or proof |
 | Added | Not in the last set |
@@ -166,7 +166,8 @@ false is broken. It is not edited or removed.
 - **R-6.** A Promise MAY have topics and proof. A top-tier Promise SHOULD have at least one "broken
   if you see" statement.
 - **R-7.** An ordinary Promise MAY name one or more parents, by ID. A parent MUST be an ordinary
-  Promise in the same set. Parents MUST NOT form a loop.
+  Promise in the same set. Parents MUST NOT form a loop. Where a Promise sits belongs to the set: different
+  parents in another set do not make it changed, and need no new revision.
 - **R-8.** A Promise MUST NOT carry a status, result or completion figure. Those are worked out from
   evidence.
 - **R-20.** A Promise SHOULD pass the tests in section 2.1. What fails them SHOULD NOT be a

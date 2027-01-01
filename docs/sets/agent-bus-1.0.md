@@ -1,6 +1,6 @@
 # Agent-bus Promise set, version 1.0
 
-Planned. The scope was approved on 2027-01-01; this draft of it has not been reviewed. It does not say what works today.
+Planned. Approved on 2027-01-01. It can still change until it is committed. It does not say what works today.
 Readable copy of `agent-bus-1.0.yaml`. Edit that file, not this one.
 
 40 Promises in four tiers, 9 Standing Promises, 8 not supported.
