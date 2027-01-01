@@ -1,6 +1,6 @@
 # What a project lead and a program lead do
 
-Approved on 2026-12-29, last changed on 2026-12-30. It defines the roles in P-17 and P-18 of the [agent-bus Promise set](sets/agent-bus.md).
+Approved on 2026-12-29, last changed on 2026-12-30. It defines the roles in P-17 and P-18 of the agent-bus Promise sets, for [version 1.0](sets/agent-bus-1.0.md) and [after 1.0](sets/agent-bus.md).
 
 ## Both
 - Decide what the written record and earlier rulings already settle, and note the basis.
