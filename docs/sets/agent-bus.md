@@ -9,8 +9,6 @@ Version 1.0 is a working assumption, not decided.
 
 P-8, P-16 and P-22 were folded into P-7, P-15 and P-21 on 2026-12-30, and P-74 into P-27 on 2026-12-31. Their IDs are not used again.
 
-Corrections of 2026-12-31, after an independent review, await approval.
-
 P-17 PROJECT_LEAD and P-18 PROGRAM_LEAD are defined in [lead-roles.md](../lead-roles.md).
 
 ## The tree

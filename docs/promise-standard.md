@@ -7,7 +7,7 @@ created: 2026-12-29
 
 # The Promise standard (draft 0.12)
 
-**Status:** proposed on 2026-12-31, not yet approved. Draft 0.11 was approved on 2026-12-30. This draft settles
+**Status:** approved on 2026-12-31 as the current draft. It follows draft 0.11, approved on 2026-12-30, and settles
 when a name change or a recorded result needs a new revision, and corrects two examples. Items marked **[proposed]** are the draft's own suggestion and have not
 been ruled on.
 
